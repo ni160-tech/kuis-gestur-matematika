@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kuis Gestur Matematika</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0a0d18;--panel:#121729;--panel2:#1a2140;--line:#26305a;--ink:#eef2ff;--mute:#9aa4c7;--acc:#3d6bff;--ok:#22c58b;--bad:#ff5a6a;--warn:#ffc53d;
+--cA:#3d6bff;--cB:#a26bff;--cC:#16b8a6;--cD:#ff9f2e}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.num{font-family:"Space Grotesk",Inter,sans-serif;margin:0}
+button{font:inherit;cursor:pointer;border:0;border-radius:12px;min-height:44px;padding:0 18px;background:var(--panel2);color:var(--ink);font-weight:600}
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+button.pri{background:var(--acc);color:#fff}
+button.ghost{background:transparent;border:1px solid var(--line)}
+input,select,textarea{font:inherit;font-size:16px;color:var(--ink);background:#0d1122;border:1px solid var(--line);border-radius:10px;padding:10px 12px;width:100%}
+textarea{font:14px/1.5 ui-monospace,Consolas,monospace;min-height:340px;resize:vertical}
+label{display:block;font-size:14px;color:var(--mute);margin-bottom:6px}
+.hide{display:none!important}
+.wrap{max-width:1360px;margin:0 auto;padding:16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:12px 16px;border-bottom:1px solid var(--line);background:#0c1020}
+.top h1{font-size:20px}
+.top .sp{flex:1}
+.pill{background:var(--panel2);border-radius:999px;padding:6px 14px;font-size:14px;color:var(--mute)}
+.pill b{color:var(--ink);font-family:"Space Grotesk";font-size:18px;margin-left:6px}
+.tbar{width:160px;height:8px;background:var(--panel2);border-radius:9px;overflow:hidden}
+.tbar i{display:block;height:100%;width:100%;background:var(--warn);transition:width .2s linear}
+</style>
+<header class="top">
+  <h1>Kuis Gestur Matematika</h1>
+  <span class="sp"></span>
+  <span class="pill qonly hide">Soal<b id="qPos">1/10</b></span>
+  <span class="pill qonly hide">Skor<b id="score">0</b></span>
+  <span class="pill qonly hide" style="display:flex;align-items:center;gap:10px">Waktu <span class="tbar"><i id="tFill"></i></span><b id="tTxt">30s</b></span>
+  <button class="ghost" id="btnSound" title="Suara">🔊 Suara</button>
+  <button class="ghost" id="btnFull">Layar penuh</button>
+</header>
+
+<!-- SETUP -->
+<style>
+.setup{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:16px}
+@media(max-width:900px){.setup{grid-template-columns:minmax(0,1fr)}}
+.hero h2{font-size:clamp(28px,4vw,44px);line-height:1.08}
+.hero p{color:var(--mute);max-width:60ch}
+.gest{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:18px 0}
+.gest div{border-radius:14px;padding:14px 10px;text-align:center;background:var(--panel2)}
+.gest .k{font:700 26px "Space Grotesk";display:block}
+.gest small{color:var(--mute);font-size:13px}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:12px}
+.chk{display:flex;gap:10px;align-items:center;color:var(--ink);font-size:15px;margin:8px 0}
+.chk input{width:20px;height:20px}
+.tabs{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+.tabs button.on{background:var(--acc);color:#fff}
+.help{font-size:13px;color:var(--mute);margin:8px 0}
+.board{width:100%;border-collapse:collapse;font-size:15px}
+.board td,.board th{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left}
+.board th{color:var(--mute);font-weight:500;font-size:13px}
+.msg{font-size:14px;margin-top:8px}
+</style>
+<main class="wrap" id="vSetup">
+  <div class="setup">
+    <section class="card hero">
+      <h2>Jawab soal dengan mengacungkan jari ke kamera</h2>
+      <p>Kamera membaca jumlah jari siswa. Tahan gestur sebentar untuk mengunci jawaban, lalu kepalkan tangan untuk netral sebelum soal berikutnya.</p>
+      <div class="gest">
+        <div style="border-top:4px solid var(--cA)"><span class="k">A</span><small>1 jari<br>telunjuk</small></div>
+        <div style="border-top:4px solid var(--cB)"><span class="k">B</span><small>2 jari<br>telunjuk–tengah</small></div>
+        <div style="border-top:4px solid var(--cC)"><span class="k">C</span><small>3 jari<br>telunjuk–manis</small></div>
+        <div style="border-top:4px solid var(--cD)"><span class="k">D</span><small>4 jari<br>telunjuk–kelingking</small></div>
+      </div>
+      <p class="help">✊ Kepal = netral · 👍 Jempol (setelah menjawab) = lanjut · Cadangan tanpa kamera: tombol 1–4 di keyboard, Enter = lanjut.</p>
+      <div class="row">
+        <div><label for="pName">Nama siswa / kelompok</label><input id="pName" placeholder="mis. Kelompok 1"></div>
+        <div><label for="pTime">Waktu per soal (detik)</label><input id="pTime" type="number" min="5" max="300" value="30"></div>
+        <div><label for="pHold">Tahan gestur (detik)</label><input id="pHold" type="number" min="0.3" max="5" step="0.1" value="1"></div>
+        <div><label for="pPts">Poin per soal benar</label><input id="pPts" type="number" min="1" max="100" value="10"></div>
+      </div>
+      <label class="chk"><input type="checkbox" id="pShufQ" checked> Acak urutan soal</label>
+      <label class="chk"><input type="checkbox" id="pShufO"> Acak urutan pilihan jawaban</label>
+      <label class="chk"><input type="checkbox" id="pAuto" checked> Lanjut otomatis 4 detik setelah menjawab</label>
+      <label class="chk"><input type="checkbox" id="pClick"> Izinkan klik pada pilihan (mode uji coba)</label>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px">
+        <button class="pri" id="btnStart">Mulai kuis</button>
+        <span class="msg" id="setupMsg"></span>
+      </div>
+    </section>
+    <section class="card">
+      <div class="tabs">
+        <button class="on" data-tab="tEdit">Bank soal</button>
+        <button data-tab="tBoard">Papan skor</button>
+        <button data-tab="tHelp">Format soal</button>
+      </div>
+      <div id="tEdit">
+        <label for="bank">Tulis/tempel soal. Pisahkan tiap soal dengan satu baris kosong. Tandai jawaban benar dengan *</label>
+        <textarea id="bank" spellcheck="false"></textarea>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">
+          <button class="pri" id="btnPdf">📄 Unggah PDF soal</button>
+          <input type="file" id="pdfIn" accept=".pdf,.txt,application/pdf,text/plain" class="hide">
+          <button class="ghost hide" id="btnUndo">Batalkan unggahan</button>
+          <button id="btnCheck">Periksa soal</button>
+          <button class="ghost" id="btnReset">Kembalikan contoh</button>
+          <button class="ghost" id="btnTitle">Ganti judul</button>
+        </div>
+        <div class="msg" id="bankMsg"></div>
+      </div>
+      <div id="tBoard" class="hide">
+        <table class="board"><thead><tr><th>#</th><th>Nama</th><th>Skor</th><th>Benar</th><th>Rata² waktu</th></tr></thead><tbody id="boardBody"></tbody></table>
+        <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap"><button class="ghost" id="btnClearBoard">Kosongkan papan skor</button></div>
+      </div>
+      <div id="tHelp" class="hide help" style="font-size:15px;color:var(--ink)">
+<pre style="background:#0d1122;padding:12px;border-radius:10px;white-space:pre-wrap;font-size:14px">Topik: Aljabar
+Nilai x dari 2x − 5 = 11 adalah ...
+A. 3
+B. 6
+C. 8 *
+D. 16
+Pembahasan: 2x = 16, jadi x = 8.</pre>
+        <p><b>Unggah PDF:</b> soal di PDF cukup bernomor (1., 2., …) dengan pilihan A.–D. Kunci jawaban bisa ditulis dengan salah satu cara: tanda * di belakang pilihan, baris <b>Kunci: B</b> di bawah soal, atau bagian <b>Kunci Jawaban</b> di akhir dokumen (mis. 1. B 2. C 3. A). PDF harus berisi teks (bukan hasil scan/foto). Hasil konversi muncul di kotak bank soal untuk diperiksa sebelum dipakai.</p>
+        <p>Baris <b>Topik:</b> dan <b>Pembahasan:</b> boleh dikosongkan. Topik dipakai untuk rekap penguasaan per indikator di akhir kuis. Bank soal tersimpan otomatis di browser ini.</p>
+      </div>
+    </section>
+  </div>
+</main>
+
+<!-- QUIZ -->
+<style>
+.quiz{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:16px}
+@media(max-width:900px){.quiz{grid-template-columns:minmax(0,1fr)}}
+.cam{position:relative;border-radius:14px;overflow:hidden;background:#000;aspect-ratio:4/3}
+.cam video,.cam canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scaleX(-1)}
+.camTag{position:absolute;left:10px;top:10px;background:#000a;padding:4px 10px;border-radius:8px;font-size:13px}
+.big{position:absolute;right:12px;top:10px;font:700 54px "Space Grotesk";text-shadow:0 2px 10px #000}
+.hold{margin-top:12px}
+.hold .lab{display:flex;justify-content:space-between;font-size:14px;color:var(--mute)}
+.hbar{height:10px;background:var(--panel2);border-radius:9px;overflow:hidden;margin-top:6px}
+.hbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--acc),var(--ok))}
+.topic{display:inline-block;background:#2a2f6a;color:#c9d2ff;border-radius:8px;padding:4px 10px;font-size:13px}
+.qtext{font:600 clamp(22px,2.6vw,34px)/1.3 "Space Grotesk";margin:18px 0 22px;min-height:3em}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(max-width:560px){.opts{grid-template-columns:minmax(0,1fr)}}
+.opt{display:flex;gap:14px;align-items:center;text-align:left;background:var(--panel2);border:2px solid transparent;border-radius:14px;padding:14px;min-height:76px;transition:border-color .15s,transform .15s}
+.opt .L{flex:none;width:46px;height:46px;border-radius:12px;display:grid;place-items:center;font:700 22px "Space Grotesk";color:#fff}
+.opt .t{font-size:clamp(17px,1.6vw,22px);font-weight:600}
+.opt small{display:block;color:var(--mute);font-size:13px;font-weight:400}
+.opt.aim{border-color:var(--ink);transform:scale(1.02)}
+.opt.ok{border-color:var(--ok);background:#123a33}
+.opt.bad{border-color:var(--bad);background:#3d1824}
+.fb{margin-top:14px;border-radius:14px;padding:14px 16px;background:var(--panel2);display:flex;gap:12px;align-items:flex-start;min-height:64px}
+.fb.ok{background:#123a33}.fb.bad{background:#3d1824}
+.fb b{display:block;font-size:17px}
+.fb .sp{flex:1}
+</style>
+<main class="wrap hide" id="vQuiz">
+  <div class="quiz">
+    <section class="card">
+      <div class="cam">
+        <video id="video" playsinline muted></video>
+        <canvas id="canvas"></canvas>
+        <span class="camTag" id="camTag">Menyalakan kamera…</span>
+        <span class="big" id="bigGest"></span>
+      </div>
+      <div class="hold">
+        <div class="lab"><span id="holdLab">Kepalkan tangan untuk netral</span><span id="holdPct">0%</span></div>
+        <div class="hbar"><i id="holdFill"></i></div>
+      </div>
+      <p class="help" id="camHelp">Pastikan seluruh telapak tangan terlihat dan cahaya cukup. Jarak ideal 50–100 cm dari kamera.</p>
+    </section>
+    <section class="card">
+      <span class="topic" id="qTopic">Topik</span>
+      <div class="qtext" id="qText"></div>
+      <div class="opts" id="opts"></div>
+      <div class="fb" id="fb"><div><b id="fbHead">Siap?</b><span id="fbBody">Netralkan tangan sebentar, lalu tahan gestur A–D.</span></div><span class="sp"></span><button class="pri hide" id="btnNext">Lanjut ↵</button></div>
+      <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap"><button class="ghost" id="btnQuit">Akhiri kuis</button></div>
+    </section>
+  </div>
+</main>
+
+<!-- RESULT -->
+<style>
+.res{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:16px}
+@media(max-width:900px){.res{grid-template-columns:minmax(0,1fr)}}
+.kpi{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:16px 0}
+.kpi div{background:var(--panel2);border-radius:14px;padding:14px}
+.kpi .num{font-size:36px;display:block}
+.kpi small{color:var(--mute)}
+.tp{margin:10px 0}
+.tp .lab{display:flex;justify-content:space-between;font-size:14px}
+.tp .hbar i{background:var(--ok)}
+.items{width:100%;border-collapse:collapse;font-size:14px}
+.items td,.items th{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.items th{color:var(--mute);font-weight:500}
+.scroll{overflow-x:auto}
+</style>
+<main class="wrap hide" id="vResult">
+  <div class="res">
+    <section class="card">
+      <h2 id="rTitle" style="font-size:clamp(26px,3.4vw,40px);line-height:1.1"></h2>
+      <div class="kpi">
+        <div><span class="num" id="rScore">0</span><small>Skor</small></div>
+        <div><span class="num" id="rPct">0%</span><small>Ketuntasan</small></div>
+        <div><span class="num" id="rRight">0</span><small>Benar / salah / kosong</small></div>
+        <div><span class="num" id="rTime">0s</span><small>Rata-rata waktu jawab</small></div>
+      </div>
+      <h3 style="font-size:18px">Penguasaan per topik</h3>
+      <div id="rTopics"></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:16px">
+        <button class="pri" id="btnAgain">Peserta berikutnya</button>
+        <button id="btnCSV">Unduh CSV</button>
+        <button class="ghost" id="btnCopy">Salin hasil</button>
+      </div>
+      <div class="msg" id="resMsg"></div>
+    </section>
+    <section class="card">
+      <h3 style="font-size:18px;margin-bottom:8px">Analisis butir</h3>
+      <div class="scroll"><table class="items"><thead><tr><th>No</th><th>Soal</th><th>Jawab</th><th>Kunci</th><th>Waktu</th></tr></thead><tbody id="rItems"></tbody></table></div>
+    </section>
+  </div>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands@0.4.1675469240/hands.js" crossorigin="anonymous"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const LS={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const LET=['A','B','C','D'], COL=['var(--cA)','var(--cB)','var(--cC)','var(--cD)'];
+const HINT=['1 jari (telunjuk)','2 jari (telunjuk–tengah)','3 jari (telunjuk–manis)','4 jari (telunjuk–kelingking)'];
+
+const SAMPLE=`Topik: Bilangan Bulat
+Hasil dari −8 + 15 − (−3) adalah ...
+A. 4
+B. 10 *
+C. −10
+D. 26
+Pembahasan: −8 + 15 = 7, lalu 7 − (−3) = 7 + 3 = 10.
+
+Topik: FPB dan KPK
+KPK dari 12 dan 18 adalah ...
+A. 6
+B. 24
+C. 36 *
+D. 72
+Pembahasan: 12 = 2² × 3 dan 18 = 2 × 3². KPK = 2² × 3² = 36.
+
+Topik: Aljabar
+Bentuk sederhana dari 3x + 5y − x + 2y adalah ...
+A. 2x + 7y *
+B. 4x + 7y
+C. 2x + 3y
+D. 3x + 7y
+Pembahasan: Kelompokkan suku sejenis: (3x − x) + (5y + 2y) = 2x + 7y.
+
+Topik: Persamaan Linear
+Nilai x yang memenuhi 2x − 5 = 11 adalah ...
+A. 3
+B. 6
+C. 8 *
+D. 16
+Pembahasan: 2x = 11 + 5 = 16, sehingga x = 8.
+
+Topik: Pecahan
+3/4 dari 60 adalah ...
+A. 15
+B. 40
+C. 45 *
+D. 80
+Pembahasan: 60 : 4 = 15, lalu 15 × 3 = 45.
+
+Topik: Geometri
+Keliling lingkaran berjari-jari 7 cm (π = 22/7) adalah ...
+A. 22 cm
+B. 44 cm *
+C. 154 cm
+D. 88 cm
+Pembahasan: K = 2πr = 2 × 22/7 × 7 = 44 cm. (154 cm² adalah luasnya.)
+
+Topik: Geometri
+Luas persegi panjang dengan panjang 12 cm dan lebar 5 cm adalah ...
+A. 17 cm²
+B. 34 cm²
+C. 120 cm²
+D. 60 cm² *
+Pembahasan: L = p × l = 12 × 5 = 60 cm². (34 cm adalah kelilingnya.)
+
+Topik: Geometri
+Dua sudut segitiga besarnya 50° dan 60°. Besar sudut ketiga adalah ...
+A. 70° *
+B. 80°
+C. 90°
+D. 110°
+Pembahasan: Jumlah sudut segitiga 180°, jadi 180° − (50° + 60°) = 70°.
+
+Topik: Persamaan Garis Lurus
+Gradien garis y = 3x − 4 adalah ...
+A. −4
+B. 3 *
+C. 4
+D. −3
+Pembahasan: Pada bentuk y = mx + c, gradien adalah m, yaitu 3.
+
+Topik: Statistika
+Rata-rata dari data 6, 7, 8, 9, 10 adalah ...
+A. 7
+B. 7,5
+C. 9
+D. 8 *
+Pembahasan: Jumlah data 40 dibagi banyak data 5, hasilnya 8.`;
+
+/* ---------- bank soal ---------- */
+function parse(txt){
+  const blocks=txt.replace(/\r/g,'').split(/\n\s*\n/).map(b=>b.trim()).filter(Boolean);
+  const qs=[],errs=[];
+  blocks.forEach((b,bi)=>{
+    const q={topic:'Umum',text:'',opts:[],key:-1,exp:''};
+    b.split('\n').map(l=>l.trim()).filter(Boolean).forEach(l=>{
+      let m;
+      if(m=l.match(/^topik\s*:\s*(.*)$/i)) q.topic=m[1]||'Umum';
+      else if(m=l.match(/^pembahasan\s*:\s*(.*)$/i)) q.exp=m[1];
+      else if(m=l.match(/^([A-Da-d])[.)]\s*(.*)$/)){
+        let t=m[2], star=/\*\s*$/.test(t); t=t.replace(/\*\s*$/,'').trim();
+        if(star) q.key=q.opts.length; q.opts.push(t);
+      } else q.text+=(q.text?' ':'')+l;
+    });
+    if(!q.text) errs.push(`Soal ${bi+1}: teks soal kosong`);
+    else if(q.opts.length<2||q.opts.length>4) errs.push(`Soal ${bi+1}: butuh 2–4 pilihan (A–D)`);
+    else if(q.key<0) errs.push(`Soal ${bi+1}: belum ada tanda * pada jawaban benar`);
+    else qs.push(q);
+  });
+  return {qs,errs};
+}
+const bank=$('bank');
+bank.value=LS.get('gq_bank',SAMPLE);
+bank.addEventListener('input',()=>LS.set('gq_bank',bank.value));
+function checkBank(){
+  const {qs,errs}=parse(bank.value);
+  $('bankMsg').innerHTML=errs.length?`<span style="color:var(--bad)">${errs.map(esc).join('<br>')}</span>`:`<span style="color:var(--ok)">${qs.length} soal siap dipakai.</span>`;
+  return {qs,errs};
+}
+$('btnCheck').onclick=checkBank;
+
+/* ---------- unggah PDF ---------- */
+const PDFJS='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/';
+let prevBank=null;
+function loadPdfJs(){
+  return new Promise((ok,no)=>{
+    if(window.pdfjsLib)return ok(window.pdfjsLib);
+    const s=document.createElement('script');s.src=PDFJS+'pdf.min.js';
+    s.onload=()=>{pdfjsLib.GlobalWorkerOptions.workerSrc=PDFJS+'pdf.worker.min.js';ok(pdfjsLib)};
+    s.onerror=()=>no(new Error('Pustaka PDF gagal dimuat. Periksa koneksi internet.'));
+    document.head.appendChild(s);
+  });
+}
+async function pdfToLines(file){
+  const lib=await loadPdfJs();
+  const pdf=await lib.getDocument({data:await file.arrayBuffer()}).promise;
+  const out=[];
+  for(let p=1;p<=pdf.numPages;p++){
+    $('bankMsg').textContent=`Membaca halaman ${p} dari ${pdf.numPages}…`;
+    const tc=await (await pdf.getPage(p)).getTextContent();
+    const rows=[];
+    tc.items.forEach(it=>{
+      if(!it.str.trim())return;
+      const y=it.transform[5],x=it.transform[4];
+      let r=rows.find(r=>Math.abs(r.y-y)<3);
+      if(!r){r={y,items:[]};rows.push(r)}
+      r.items.push({x,s:it.str});
+    });
+    rows.sort((a,b)=>b.y-a.y).forEach(r=>out.push(r.items.sort((a,b)=>a.x-b.x).map(i=>i.s).join(' ').replace(/\s+/g,' ').trim()));
+  }
+  return out;
+}
+function linesToBank(raw){
+  // pisahkan pilihan yang berderet dalam satu baris: "A. 3 B. 6 C. 8 D. 16"
+  let lines=[];
+  raw.forEach(l=>l.replace(/\s+(?=[A-Da-d][.)]\s)/g,'\n').split('\n').forEach(x=>{x=x.trim();if(x)lines.push(x)}));
+  // bagian kunci jawaban di akhir dokumen
+  const keyMap={};
+  const ki=lines.findIndex(l=>/^kunci\s*jawaban\b/i.test(l));
+  if(ki>=0){
+    const tail=lines.slice(ki).join(' ');
+    let m;const re=/(\d+)\s*[.):\-]?\s*([A-Da-d])\b/g;
+    while(m=re.exec(tail))keyMap[+m[1]]=m[2].toUpperCase();
+    lines=lines.slice(0,ki);
+  }
+  const qs=[];let q=null,topic='',mode='text';
+  const L='ABCD';
+  lines.forEach(l=>{
+    let m;
+    if(m=l.match(/^topik\s*:\s*(.*)$/i)){topic=m[1].trim();return}
+    if(m=l.match(/^(\d+)\s*[.)]\s*(.*)$/)){
+      q={no:+m[1],topic,text:m[2],opts:[],key:-1,exp:''};qs.push(q);mode='text';return}
+    if(!q)return;
+    if(m=l.match(/^(?:kunci|jawaban(?:\s*benar)?)\s*[:=]\s*([A-Da-d])\b/i)){q.key=L.indexOf(m[1].toUpperCase());return}
+    if(m=l.match(/^(?:pembahasan|penyelesaian)\s*:?\s*(.*)$/i)){q.exp=m[1];mode='exp';return}
+    if((m=l.match(/^([A-Da-d])[.)]\s*(.*)$/))&&L.indexOf(m[1].toUpperCase())===q.opts.length){
+      let t=m[2];if(/\*\s*$/.test(t)){q.key=q.opts.length;t=t.replace(/\*\s*$/,'').trim()}
+      q.opts.push(t);mode='opt';return}
+    if(mode==='exp')q.exp+=' '+l;
+    else if(mode==='opt'&&q.opts.length)q.opts[q.opts.length-1]+=' '+l;
+    else q.text+=(q.text?' ':'')+l;
+  });
+  const noKey=[];
+  const txt=qs.filter(q=>q.opts.length>=2).map((q,i)=>{
+    if(q.key<0&&keyMap[q.no])q.key=L.indexOf(keyMap[q.no]);
+    if(q.key<0)noKey.push(q.no);
+    return [q.topic?'Topik: '+q.topic:'',q.text,...q.opts.slice(0,4).map((o,j)=>`${L[j]}. ${o}${j===q.key?' *':''}`),q.exp.trim()?'Pembahasan: '+q.exp.trim():''].filter(Boolean).join('\n');
+  });
+  return {txt:txt.join('\n\n'),n:txt.length,noKey};
+}
+$('btnPdf').onclick=()=>$('pdfIn').click();
+$('pdfIn').onchange=async e=>{
+  const f=e.target.files[0];e.target.value='';if(!f)return;
+  const msg=$('bankMsg');msg.textContent='Memproses '+f.name+'…';
+  try{
+    const lines=/\.txt$/i.test(f.name)?(await f.text()).split(/\r?\n/):await pdfToLines(f);
+    const r=linesToBank(lines);
+    if(!r.n){msg.innerHTML='<span style="color:var(--bad)">Tidak ada soal yang terbaca. Pastikan PDF berisi teks (bukan scan) dan soal bernomor dengan pilihan A–D.</span>';return}
+    prevBank=bank.value;bank.value=r.txt;LS.set('gq_bank',bank.value);$('btnUndo').classList.remove('hide');
+    checkBank();
+    msg.innerHTML=`<span style="color:var(--ok)">${r.n} soal terbaca dari ${esc(f.name)}.</span>`+
+      (r.noKey.length?`<br><span style="color:var(--warn)">Kunci belum ditemukan untuk soal nomor ${r.noKey.join(', ')}. Tambahkan tanda * pada jawaban benar di kotak.</span>`:'')+
+      '<br><span style="color:var(--mute)">Periksa hasil konversi (terutama simbol/pecahan) sebelum mulai.</span>';
+  }catch(err){msg.innerHTML='<span style="color:var(--bad)">Gagal membaca file: '+esc(err.message||err)+'</span>'}
+};
+$('btnUndo').onclick=()=>{if(prevBank!=null){bank.value=prevBank;LS.set('gq_bank',bank.value);prevBank=null;$('btnUndo').classList.add('hide');checkBank()}};
+$('btnReset').onclick=()=>{bank.value=SAMPLE;LS.set('gq_bank',SAMPLE);checkBank()};
+let title=LS.get('gq_title','Kuis Gestur Matematika');
+const setTitle=()=>{document.querySelector('.top h1').textContent=title;document.title=title};setTitle();
+$('btnTitle').onclick=()=>{
+  const box=$('bankMsg');
+  box.innerHTML=`<div style="display:flex;gap:8px;margin-top:6px"><input id="tIn" value="${esc(title)}"><button class="pri" id="tOk">Simpan</button></div>`;
+  $('tOk').onclick=()=>{title=$('tIn').value.trim()||'Kuis Gestur Matematika';LS.set('gq_title',title);setTitle();box.textContent='Judul disimpan.'};
+};
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x===b));
+  ['tEdit','tBoard','tHelp'].forEach(id=>$(id).classList.toggle('hide',id!==b.dataset.tab));
+});
+const setIds=['pTime','pHold','pPts','pShufQ','pShufO','pAuto','pClick'];
+const saved=LS.get('gq_set',{});
+setIds.forEach(id=>{const el=$(id);if(saved[id]!=null){el.type==='checkbox'?el.checked=saved[id]:el.value=saved[id]}
+  el.addEventListener('change',()=>{const s={};setIds.forEach(i=>{const e=$(i);s[i]=e.type==='checkbox'?e.checked:e.value});LS.set('gq_set',s)})});
+
+/* ---------- papan skor ---------- */
+function drawBoard(){
+  const b=LS.get('gq_board',[]).sort((x,y)=>y.skor-x.skor||x.rata-y.rata).slice(0,15);
+  $('boardBody').innerHTML=b.length?b.map((r,i)=>`<tr><td>${i+1}</td><td>${esc(r.nama)}</td><td><b>${r.skor}</b></td><td>${r.benar}/${r.total}</td><td>${r.rata.toFixed(1)}s</td></tr>`).join(''):'<tr><td colspan="5" style="color:var(--mute)">Belum ada peserta.</td></tr>';
+}
+drawBoard();
+$('btnClearBoard').onclick=()=>{LS.set('gq_board',[]);drawBoard()};
+
+/* ---------- suara ---------- */
+let sound=true,actx=null;
+$('btnSound').onclick=()=>{sound=!sound;$('btnSound').textContent=sound?'🔊 Suara':'🔇 Senyap'};
+function beep(type){
+  if(!sound)return;
+  try{actx=actx||new AudioContext();const t=actx.currentTime;
+    const notes=type==='ok'?[660,880]:type==='bad'?[300,220]:[520];
+    notes.forEach((f,i)=>{const o=actx.createOscillator(),g=actx.createGain();o.type='sine';o.frequency.value=f;
+      g.gain.setValueAtTime(.0001,t+i*.12);g.gain.exponentialRampToValueAtTime(.25,t+i*.12+.02);g.gain.exponentialRampToValueAtTime(.0001,t+i*.12+.18);
+      o.connect(g).connect(actx.destination);o.start(t+i*.12);o.stop(t+i*.12+.2)});
+  }catch(e){}
+}
+$('btnFull').onclick=()=>{try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}catch(e){}};
+
+/* ---------- state kuis ---------- */
+let S=null;
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+function show(v){['vSetup','vQuiz','vResult'].forEach(id=>$(id).classList.toggle('hide',id!==v));
+  document.querySelectorAll('.qonly').forEach(e=>e.classList.toggle('hide',v!=='vQuiz'))}
+
+$('btnStart').onclick=async()=>{
+  const {qs,errs}=checkBank();
+  if(errs.length||!qs.length){$('setupMsg').innerHTML='<span style="color:var(--bad)">Perbaiki bank soal dulu.</span>';return}
+  let list=qs.map(q=>{
+    let idx=q.opts.map((_,i)=>i); if($('pShufO').checked) shuffle(idx);
+    return {...q,opts:idx.map(i=>q.opts[i]),key:idx.indexOf(q.key)};
+  });
+  if($('pShufQ').checked) shuffle(list);
+  S={name:$('pName').value.trim()||'Peserta',qs:list,i:0,score:0,log:[],
+     T:Math.max(5,+$('pTime').value||30),hold:Math.max(.3,+$('pHold').value||1)*1000,pts:+$('pPts').value||10,
+     auto:$('pAuto').checked,click:$('pClick').checked};
+  show('vQuiz');
+  await startCam();
+  loadQ();
+};
+
+function loadQ(){
+  const q=S.qs[S.i];
+  S.locked=false;S.needNeutral=true;S.cand=-1;S.holdT=0;S.start=performance.now();S.left=S.T;S.nextHold=0;
+  clearTimeout(S.autoT);
+  $('qPos').textContent=`${S.i+1}/${S.qs.length}`;$('score').textContent=S.score;
+  $('qTopic').textContent=q.topic;$('qText').textContent=q.text;
+  $('opts').innerHTML=q.opts.map((o,i)=>`<button class="opt" data-i="${i}" ${S.click?'':'tabindex="-1"'}><span class="L" style="background:${COL[i]}">${LET[i]}</span><span><span class="t"></span><small>✋ ${HINT[i]}</small></span></button>`).join('');
+  [...$('opts').children].forEach((b,i)=>{b.querySelector('.t').textContent=q.opts[i];b.onclick=()=>{if(S.click)lock(i)}});
+  $('fb').className='fb';$('fbHead').textContent='Siap?';$('fbBody').textContent='Kepalkan tangan sebentar (netral), lalu tahan gestur A–D.';
+  $('btnNext').classList.add('hide');setHold(0,'Kepalkan tangan untuk netral');
+}
+function lock(i){
+  if(!S||S.locked)return;
+  const q=S.qs[S.i],t=(performance.now()-S.start)/1000,ok=i===q.key;
+  S.locked=true;
+  if(ok)S.score+=S.pts;
+  S.log.push({no:S.i+1,topic:q.topic,text:q.text,ans:i<0?'-':LET[i],key:LET[q.key],ok,time:i<0?S.T:t});
+  $('score').textContent=S.score;
+  [...$('opts').children].forEach((b,j)=>{b.classList.remove('aim');if(j===q.key)b.classList.add('ok');else if(j===i)b.classList.add('bad')});
+  $('fb').className='fb '+(ok?'ok':'bad');
+  $('fbHead').textContent=i<0?`Waktu habis. Jawaban: ${LET[q.key]}`:ok?`Benar! (+${S.pts} poin)`:`Belum tepat. Jawaban: ${LET[q.key]}`;
+  $('fbBody').textContent=q.exp||'';
+  $('btnNext').classList.remove('hide');
+  setHold(0,'👍 Acungkan jempol untuk lanjut');
+  beep(ok?'ok':'bad');
+  if(S.auto)S.autoT=setTimeout(next,4000);
+}
+function next(){
+  if(!S||!S.locked)return;clearTimeout(S.autoT);
+  S.i++; if(S.i>=S.qs.length)finish(); else loadQ();
+}
+$('btnNext').onclick=next;
+$('btnQuit').onclick=()=>{if(S){clearTimeout(S.autoT);finish()}};
+document.addEventListener('keydown',e=>{
+  if($('vQuiz').classList.contains('hide')||!S)return;
+  if(['INPUT','TEXTAREA'].includes(e.target.tagName))return;
+  const n='1234'.indexOf(e.key);
+  if(n>=0&&n<S.qs[S.i].opts.length)lock(n);
+  if(e.key==='Enter'||e.key===' '){e.preventDefault();next()}
+});
+
+/* timer */
+setInterval(()=>{
+  if(!S||$('vQuiz').classList.contains('hide'))return;
+  if(!S.locked){S.left=Math.max(0,S.T-(performance.now()-S.start)/1000);if(S.left<=0)lock(-1)}
+  $('tFill').style.width=(S.left/S.T*100)+'%';$('tFill').style.background=S.left<6?'var(--bad)':'var(--warn)';
+  $('tTxt').textContent=Math.ceil(S.left)+'s';
+},200);
+
+function setHold(p,txt){$('holdFill').style.width=Math.round(p*100)+'%';$('holdPct').textContent=Math.round(p*100)+'%';if(txt)$('holdLab').textContent=txt}
+
+/* ---------- hasil ---------- */
+let lastCSV='';
+function finish(){
+  stopCam();
+  const L=S.log,n=S.qs.length,right=L.filter(x=>x.ok).length,blank=L.filter(x=>x.ans==='-').length+(n-L.length),wrong=n-right-blank;
+  const answered=L.filter(x=>x.ans!=='-'),avg=answered.length?answered.reduce((a,x)=>a+x.time,0)/answered.length:0;
+  const pct=Math.round(right/n*100);
+  $('rTitle').textContent=`${S.name}: ${pct>=80?'Luar biasa!':pct>=60?'Bagus, tingkatkan lagi!':'Ayo pelajari lagi!'}`;
+  $('rScore').textContent=S.score;$('rPct').textContent=pct+'%';$('rRight').textContent=`${right} / ${wrong} / ${blank}`;$('rTime').textContent=avg.toFixed(1)+'s';
+  const tp={};S.qs.forEach((q,i)=>{tp[q.topic]=tp[q.topic]||{n:0,r:0};tp[q.topic].n++;if(L[i]&&L[i].ok)tp[q.topic].r++});
+  $('rTopics').innerHTML=Object.entries(tp).map(([k,v])=>{const p=Math.round(v.r/v.n*100);
+    return `<div class="tp"><div class="lab"><span>${esc(k)}</span><span>${v.r}/${v.n} · ${p}%</span></div><div class="hbar"><i style="width:${p}%;background:${p>=75?'var(--ok)':p>=50?'var(--warn)':'var(--bad)'}"></i></div></div>`}).join('');
+  $('rItems').innerHTML=S.qs.map((q,i)=>{const r=L[i]||{ans:'-',ok:false,time:0};
+    return `<tr><td>${i+1}</td><td>${esc(q.text)}</td><td style="color:${r.ok?'var(--ok)':'var(--bad)'};font-weight:700">${r.ans}</td><td>${LET[q.key]}</td><td>${r.ans==='-'?'–':r.time.toFixed(1)+'s'}</td></tr>`}).join('');
+  const d=new Date(),tgl=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')} ${d.toTimeString().slice(0,5)}`;
+  const q2=s=>'"'+String(s).replace(/"/g,'""')+'"';
+  lastCSV=['Nama,Tanggal,No,Topik,Soal,Jawaban,Kunci,Benar,Waktu (detik)',...S.qs.map((q,i)=>{const r=L[i]||{ans:'-',ok:false,time:0};
+    return [q2(S.name),tgl,i+1,q2(q.topic),q2(q.text),r.ans,LET[q.key],r.ok?1:0,r.ans==='-'?'':r.time.toFixed(2)].join(',')})].join('\n');
+  const b=LS.get('gq_board',[]);b.push({nama:S.name,skor:S.score,benar:right,total:n,rata:avg,tgl});LS.set('gq_board',b);drawBoard();
+  $('resMsg').textContent='';show('vResult');beep('ok');
+}
+$('btnAgain').onclick=()=>{S=null;$('pName').value='';show('vSetup');$('pName').focus()};
+$('btnCSV').onclick=()=>{
+  try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['﻿'+lastCSV],{type:'text/csv'}));
+    a.download=`hasil-kuis-${(S&&S.name||'peserta').replace(/[^\w-]+/g,'_')}.csv`;document.body.appendChild(a);a.click();a.remove();
+    $('resMsg').textContent='File CSV diunduh.'}catch(e){$('resMsg').textContent='Unduhan diblokir; gunakan Salin hasil.'}
+};
+$('btnCopy').onclick=async()=>{try{await navigator.clipboard.writeText(lastCSV);$('resMsg').textContent='Hasil tersalin, tempel ke Excel/Google Sheets.'}catch(e){$('resMsg').textContent='Gagal menyalin.'}};
+
+/* ---------- kamera + deteksi tangan ---------- */
+const video=$('video'),canvas=$('canvas'),ctx=canvas.getContext('2d');
+let stream=null,hands=null,running=false,lastT=0,noHandSince=0;
+const CONN=[[0,1],[1,2],[2,3],[3,4],[0,5],[5,6],[6,7],[7,8],[5,9],[9,10],[10,11],[11,12],[9,13],[13,14],[14,15],[15,16],[13,17],[17,18],[18,19],[19,20],[0,17]];
+const dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
+
+async function startCam(){
+  $('camTag').textContent='Menyalakan kamera…';
+  try{
+    stream=await navigator.mediaDevices.getUserMedia({video:{width:640,height:480,facingMode:'user'},audio:false});
+    video.srcObject=stream;await video.play();
+  }catch(e){
+    $('camTag').textContent='Kamera tidak tersedia';
+    $('camHelp').innerHTML='<span style="color:var(--bad)">Kamera tidak bisa dibuka. Izinkan akses kamera di browser (Chrome/Edge), atau pakai tombol 1–4 di keyboard.</span>';
+    return;
+  }
+  if(typeof Hands==='undefined'){$('camTag').textContent='Model gagal dimuat (cek internet)';return}
+  if(!hands){
+    hands=new Hands({locateFile:f=>`https://cdn.jsdelivr.net/npm/@mediapipe/hands@0.4.1675469240/${f}`});
+    hands.setOptions({maxNumHands:1,modelComplexity:1,minDetectionConfidence:.6,minTrackingConfidence:.5});
+    hands.onResults(onResults);
+    $('camTag').textContent='Memuat model deteksi tangan…';
+    try{await hands.initialize()}catch(e){$('camTag').textContent='Model gagal dimuat';return}
+  }
+  $('camTag').textContent='Kamera deteksi gestur aktif';
+  running=true;loop();
+}
+function stopCam(){running=false;if(stream){stream.getTracks().forEach(t=>t.stop());stream=null}}
+async function loop(){
+  if(!running)return;
+  if(video.readyState>=2){try{await hands.send({image:video})}catch(e){}}
+  requestAnimationFrame(loop);
+}
+function readHand(lm){
+  const ext=[[8,6],[12,10],[16,14],[20,18]].map(([t,p])=>dist(lm[t],lm[0])>dist(lm[p],lm[0])*1.12);
+  const palm=dist(lm[0],lm[9]);
+  const thumb=dist(lm[4],lm[5])>palm*.55&&dist(lm[4],lm[17])>dist(lm[3],lm[17]);
+  const n=ext.filter(Boolean).length;
+  const valid=ext.every((v,i)=>v===(i<n)); // harus berurutan dari telunjuk
+  return {n,valid,thumb};
+}
+function onResults(r){
+  if(!running||!S)return;
+  const w=video.videoWidth||640,h=video.videoHeight||480;
+  if(canvas.width!==w){canvas.width=w;canvas.height=h}
+  ctx.clearRect(0,0,w,h);
+  const now=performance.now(),dt=lastT?Math.min(100,now-lastT):0;lastT=now;
+  const lm=r.multiHandLandmarks&&r.multiHandLandmarks[0];
+  let g=null;
+  if(lm){
+    ctx.lineWidth=4;ctx.strokeStyle='#5ad1ff';
+    CONN.forEach(([a,b])=>{ctx.beginPath();ctx.moveTo(lm[a].x*w,lm[a].y*h);ctx.lineTo(lm[b].x*w,lm[b].y*h);ctx.stroke()});
+    lm.forEach((p,i)=>{ctx.fillStyle=[4,8,12,16,20].includes(i)?'#ffd23d':'#22c58b';ctx.beginPath();ctx.arc(p.x*w,p.y*h,6,0,7);ctx.fill()});
+    g=readHand(lm);noHandSince=0;
+  } else if(!noHandSince) noHandSince=now;
+  step(g,dt,now);
+}
+function step(g,dt,now){
+  const nOpt=S.qs[S.i].opts.length;
+  const big=$('bigGest');
+  if(S.locked){
+    big.textContent=g&&g.n===0&&g.thumb?'👍':'';
+    if(g&&g.n===0&&g.thumb){S.nextHold+=dt;setHold(S.nextHold/S.hold,'Menahan 👍 untuk lanjut…');if(S.nextHold>=S.hold){S.nextHold=0;next()}}
+    else{if(S.nextHold)setHold(0,'👍 Acungkan jempol untuk lanjut');S.nextHold=0}
+    return;
+  }
+  const neutral=!g?(now-noHandSince>300):g.n===0;
+  if(S.needNeutral){
+    big.textContent=g&&g.n===0?'✊':'';
+    if(neutral){S.needNeutral=false;setHold(0,'Netral ✓ Sekarang tahan gestur A–D');$('fbBody').textContent='Tahan gestur jawaban selama '+(S.hold/1000)+' detik.';beep('tick')}
+    else setHold(0,'Kepalkan tangan dulu untuk netral');
+    return;
+  }
+  let c=-1;
+  if(g&&g.valid&&g.n>=1&&g.n<=nOpt)c=g.n-1;
+  big.textContent=c>=0?LET[c]:(g&&!g.valid?'?':'');
+  [...$('opts').children].forEach((b,j)=>b.classList.toggle('aim',j===c));
+  if(c!==S.cand){S.cand=c;S.holdT=0}
+  if(c<0){setHold(0,g&&!g.valid?'Gestur belum dikenali, rapatkan jari yang ditekuk':'Tahan gestur A–D');return}
+  S.holdT+=dt;
+  setHold(S.holdT/S.hold,`Menahan pilihan ${LET[c]}…`);
+  if(S.holdT>=S.hold){S.needNeutral=true;lock(c)}
+}
+checkBank();
+}
+</script>
+</body>
+</html>
