@@ -5,57 +5,55 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kuis Gestur Matematika</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#0a0d18;--panel:#121729;--panel2:#1a2140;--line:#26305a;--ink:#eef2ff;--mute:#9aa4c7;--acc:#3d6bff;--ok:#22c58b;--bad:#ff5a6a;--warn:#ffc53d;
---cA:#3d6bff;--cB:#a26bff;--cC:#16b8a6;--cD:#ff9f2e}
+:root{--bg:#F6F7FB;--panel:#fff;--panel2:#EEF1F8;--line:#DDE2EE;--ink:#0F1B3D;--mute:#5A6585;--acc:#1F3A93;--navy:#0F1B3D;--tosca:#0E7C7B;--gold:#F4B740;--lilac:#B9A6F2;
+--ok:#0E7C7B;--okbg:#E3F4F2;--bad:#C2334A;--badbg:#FCE9EC;--warn:#9A6500;
+--cA:#1F3A93;--cB:#0E7C7B;--cC:#F4B740;--cD:#7B5CD6}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3,.num{font-family:"Space Grotesk",Inter,sans-serif;margin:0}
-button{font:inherit;cursor:pointer;border:0;border-radius:12px;min-height:44px;padding:0 18px;background:var(--panel2);color:var(--ink);font-weight:600}
-button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
-button.pri{background:var(--acc);color:#fff}
-button.ghost{background:transparent;border:1px solid var(--line)}
-input,select,textarea{font:inherit;font-size:16px;color:var(--ink);background:#0d1122;border:1px solid var(--line);border-radius:10px;padding:10px 12px;width:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.num{font-family:"Plus Jakarta Sans",system-ui,sans-serif;font-weight:800;margin:0}
+button{font:inherit;cursor:pointer;border:0;border-radius:12px;min-height:44px;padding:0 18px;background:var(--panel2);color:var(--ink);font-weight:700}
+button:disabled{opacity:.45;cursor:not-allowed}
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+button.pri{background:var(--navy);color:#fff}
+button.pri:hover:not(:disabled){background:#1F3A93}
+button.okb{background:var(--tosca);color:#fff}
+button.gold{background:var(--gold);color:var(--navy)}
+button.ghost{background:#fff;border:1px solid var(--line)}
+input,select,textarea{font:inherit;font-size:16px;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 12px;width:100%}
 textarea{font:14px/1.5 ui-monospace,Consolas,monospace;min-height:340px;resize:vertical}
 label{display:block;font-size:14px;color:var(--mute);margin-bottom:6px}
 .hide{display:none!important}
 .wrap{max-width:1360px;margin:0 auto;padding:16px}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:0 6px 24px rgba(15,27,61,.06)}
+.sec{display:flex;align-items:center;gap:10px;font-weight:800;font-size:13px;color:var(--tosca);text-transform:uppercase;letter-spacing:.08em;margin:24px 0 12px}
+.sec::after{content:"";flex:1;height:2px;background:linear-gradient(90deg,var(--gold),transparent);border-radius:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-</style>
-</head>
-<body>
 
-<style>
-.top{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:12px 16px;border-bottom:1px solid var(--line);background:#0c1020}
-.top h1{font-size:20px}
+.top{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:12px 18px;background:var(--navy);color:#fff;
+  background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:40px 40px}
+.brand{display:flex;align-items:center;gap:10px}
+.brand small{display:block;font-size:11px;font-weight:600;color:#C9D2E8;letter-spacing:.04em}
+.brand strong{display:block;font-size:17px;font-weight:800;letter-spacing:.04em;line-height:1.1}
+.top h1{font-size:17px;font-weight:700;padding-left:12px;border-left:1px solid rgba(255,255,255,.25)}
 .top .sp{flex:1}
-.pill{background:var(--panel2);border-radius:999px;padding:6px 14px;font-size:14px;color:var(--mute)}
-.pill b{color:var(--ink);font-family:"Space Grotesk";font-size:18px;margin-left:6px}
-.tbar{width:160px;height:8px;background:var(--panel2);border-radius:9px;overflow:hidden}
-.tbar i{display:block;height:100%;width:100%;background:var(--warn);transition:width .2s linear}
-</style>
-<header class="top">
-  <h1>Kuis Gestur Matematika</h1>
-  <span class="sp"></span>
-  <span class="pill qonly hide">Soal<b id="qPos">1/10</b></span>
-  <span class="pill qonly hide">Skor<b id="score">0</b></span>
-  <span class="pill qonly hide" style="display:flex;align-items:center;gap:10px">Waktu <span class="tbar"><i id="tFill"></i></span><b id="tTxt">30s</b></span>
-  <button class="ghost" id="btnSound" title="Suara">🔊 Suara</button>
-  <button class="ghost" id="btnFull">Layar penuh</button>
-</header>
+@media(max-width:640px){.top{gap:8px;padding:10px 12px}.top h1{font-size:15px}.top .role,#btnFull{display:none}.top button{min-height:38px;padding:0 12px;font-size:14px}.pill{padding:4px 10px}.tbar{width:70px}}
+.top button.ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.3)}
+.role{font-size:12px;font-weight:700;padding:4px 12px;border-radius:999px;background:var(--gold);color:var(--navy)}
+.pill{background:rgba(255,255,255,.1);border-radius:999px;padding:6px 14px;font-size:14px;color:#C9D2E8}
+.pill b{color:#fff;font-size:18px;margin-left:6px}
+.tbar{width:160px;height:8px;background:rgba(255,255,255,.18);border-radius:9px;overflow:hidden}
+.tbar i{display:block;height:100%;width:100%;background:var(--gold);transition:width .2s linear}
 
-<!-- SETUP -->
-<style>
 .setup{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:16px}
 @media(max-width:900px){.setup{grid-template-columns:minmax(0,1fr)}}
-.hero h2{font-size:clamp(28px,4vw,44px);line-height:1.08}
-.hero p{color:var(--mute);max-width:60ch}
-.gest{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:18px 0}
+.hero h2{font-size:clamp(26px,3.4vw,40px);line-height:1.1}
+.hero p{color:var(--mute);max-width:62ch}
+.gest{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:14px 0}
 .gest div{border-radius:14px;padding:14px 10px;text-align:center;background:var(--panel2)}
-.gest .k{font:700 26px "Space Grotesk";display:block}
+.gest .k{font-weight:800;font-size:26px;display:block}
 .gest small{color:var(--mute);font-size:13px}
 .row{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:12px}
 .chk{display:flex;gap:10px;align-items:center;color:var(--ink);font-size:15px;margin:8px 0}
@@ -67,21 +65,109 @@ label{display:block;font-size:14px;color:var(--mute);margin-bottom:6px}
 .board td,.board th{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left}
 .board th{color:var(--mute);font-weight:500;font-size:13px}
 .msg{font-size:14px;margin-top:8px}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+
+.share{margin-top:18px;border:2px solid var(--tosca);border-radius:18px;padding:18px;background:var(--okbg)}
+.share h3{font-size:18px;margin-bottom:10px;color:var(--tosca)}
+.qrbox{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:start}
+@media(max-width:600px){.qrbox{grid-template-columns:minmax(0,1fr)}}
+.qrbox canvas{background:#fff;border-radius:12px;width:220px;height:220px;image-rendering:pixelated;display:block;border:1px solid var(--line)}
+.linkrow{display:flex;gap:8px}
+.linkrow input{font-size:13px}
+#qrOverlay{position:fixed;inset:0;background:#fff;color:var(--navy);z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:20px;text-align:center}
+#qrOverlay canvas{image-rendering:pixelated;width:min(78vmin,640px);height:min(78vmin,640px)}
+#qrOverlay h2{font-size:clamp(24px,4vw,44px)}
+#qrOverlay p{margin:0;color:var(--mute);font-size:clamp(15px,2vw,22px)}
+#qrOverlay button{position:absolute;top:16px;right:16px;background:var(--navy);color:#fff}
+
+.stu{max-width:880px;margin:0 auto;display:grid;gap:16px}
+.band{background:var(--navy);color:#fff;border-radius:20px;padding:26px;position:relative;overflow:hidden;
+  background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:40px 40px}
+.band h2{font-size:clamp(26px,3.6vw,38px);line-height:1.15;margin-top:10px}
+.band p{color:#C9D2E8;margin:6px 0 0}
+.chips{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0 0}
+.chips span{background:rgba(255,255,255,.1);border-radius:12px;padding:8px 14px;font-size:14px;color:#C9D2E8}
+.chips b{color:var(--gold);font-size:18px;margin-right:4px}
+.steps{margin:0;padding:0;list-style:none;display:grid;gap:10px;counter-reset:st}
+.steps li{display:flex;gap:12px;align-items:flex-start;background:var(--panel2);border-radius:14px;padding:12px 14px;counter-increment:st}
+.steps li::before{content:counter(st);flex:none;width:30px;height:30px;border-radius:9px;background:var(--navy);color:var(--gold);display:grid;place-items:center;font-weight:800}
+.agree{display:flex;gap:12px;align-items:flex-start;background:#FFF7E3;border:1px solid var(--gold);border-radius:14px;padding:14px;font-weight:600;cursor:pointer;margin:0}
+.agree input{width:22px;height:22px;flex:none;margin-top:2px;accent-color:var(--tosca)}
+
+.quiz{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:16px}
+@media(max-width:900px){.quiz{grid-template-columns:minmax(0,1fr)}}
+.cam{position:relative;border-radius:14px;overflow:hidden;background:#000;aspect-ratio:4/3}
+.cam video,.cam canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scaleX(-1)}
+.camTag{position:absolute;left:10px;top:10px;background:#0F1B3Dcc;color:#fff;padding:4px 10px;border-radius:8px;font-size:13px}
+.big{position:absolute;right:12px;top:10px;font-weight:800;font-size:54px;color:#fff;text-shadow:0 2px 10px #000}
+.hold{margin-top:12px}
+.hold .lab{display:flex;justify-content:space-between;font-size:14px;color:var(--mute)}
+.hbar{height:10px;background:var(--panel2);border-radius:9px;overflow:hidden;margin-top:6px}
+.hbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--tosca),var(--gold))}
+.topic{display:inline-block;background:var(--navy);color:var(--gold);border-radius:8px;padding:4px 12px;font-size:13px;font-weight:700}
+.qtext{font-weight:700;font-size:clamp(22px,2.6vw,32px);line-height:1.3;margin:18px 0 22px;min-height:3em}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(max-width:560px){.opts{grid-template-columns:minmax(0,1fr)}}
+.opt{display:flex;gap:14px;align-items:center;text-align:left;background:#fff;border:2px solid var(--line);border-radius:16px;padding:14px;min-height:76px;transition:border-color .15s,transform .15s}
+.opt .L{flex:none;width:46px;height:46px;border-radius:12px;display:grid;place-items:center;font-weight:800;font-size:22px;color:#fff}
+.opt .t{font-size:clamp(17px,1.6vw,22px);font-weight:700}
+.opt small{display:block;color:var(--mute);font-size:13px;font-weight:500}
+.opt.aim{border-color:var(--gold);box-shadow:0 0 0 4px rgba(244,183,64,.3);transform:scale(1.02)}
+.opt.ok{border-color:var(--ok);background:var(--okbg)}
+.opt.bad{border-color:var(--bad);background:var(--badbg)}
+.fb{margin-top:14px;border-radius:14px;padding:14px 16px;background:var(--panel2);display:flex;gap:12px;align-items:flex-start;min-height:64px}
+.fb.ok{background:var(--okbg)}.fb.bad{background:var(--badbg)}
+.fb b{display:block;font-size:17px}
+.fb .sp{flex:1}
+
+.res{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:16px}
+@media(max-width:900px){.res{grid-template-columns:minmax(0,1fr)}}
+.kpi{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:16px 0}
+.kpi div{background:var(--panel2);border-radius:14px;padding:14px;border-top:4px solid var(--gold)}
+.kpi .num{font-size:clamp(24px,6vw,36px);display:block;color:var(--navy)}
+.kpi small{color:var(--mute)}
+.tp{margin:10px 0}
+.tp .lab{display:flex;justify-content:space-between;font-size:14px}
+.items{width:100%;border-collapse:collapse;font-size:14px}
+.items td,.items th{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.items th{color:var(--mute);font-weight:500}
+.scroll{overflow-x:auto}
 </style>
-<main class="wrap" id="vSetup">
+</head>
+<body>
+
+<header class="top">
+  <div class="brand">
+    <svg width="40" height="40" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#1A2A5C"></rect><rect x="13" y="11" width="13" height="42" rx="4" fill="#F4B740"></rect><path d="M28 11h5a13.5 13.5 0 0 1 0 27h-5z" fill="#0E7C7B"></path><rect x="36" y="42" width="11" height="11" rx="3" fill="#B9A6F2"></rect></svg>
+    <span><strong>PLAZMA</strong><small>Quiz</small></span>
+  </div>
+  <h1 id="hTitle">Kuis Gestur Matematika</h1>
+  <span class="role" id="hRole">Dashboard Guru</span>
+  <span class="sp"></span>
+  <span class="pill qonly hide">Soal<b id="qPos">1/10</b></span>
+  <span class="pill qonly hide">Skor<b id="score">0</b></span>
+  <span class="pill qonly hide" style="display:flex;align-items:center;gap:10px">Waktu <span class="tbar"><i id="tFill"></i></span><b id="tTxt">30s</b></span>
+  <button class="ghost" id="btnSound" title="Suara">🔊 Suara</button>
+  <button class="ghost" id="btnFull">Layar penuh</button>
+</header>
+
+<!-- ============ DASHBOARD GURU ============ -->
+<main class="wrap hide" id="vTeacher">
   <div class="setup">
     <section class="card hero">
-      <h2>Jawab soal dengan mengacungkan jari ke kamera</h2>
-      <p>Kamera membaca jumlah jari siswa. Tahan gestur sebentar untuk mengunci jawaban, lalu kepalkan tangan untuk netral sebelum soal berikutnya.</p>
-      <div class="gest">
-        <div style="border-top:4px solid var(--cA)"><span class="k">A</span><small>1 jari<br>telunjuk</small></div>
-        <div style="border-top:4px solid var(--cB)"><span class="k">B</span><small>2 jari<br>telunjuk–tengah</small></div>
-        <div style="border-top:4px solid var(--cC)"><span class="k">C</span><small>3 jari<br>telunjuk–manis</small></div>
-        <div style="border-top:4px solid var(--cD)"><span class="k">D</span><small>4 jari<br>telunjuk–kelingking</small></div>
-      </div>
-      <p class="help">✊ Kepal = netral · 👍 Jempol (setelah menjawab) = lanjut · Cadangan tanpa kamera: tombol 1–4 di keyboard, Enter = lanjut.</p>
+      <h2>Dashboard Guru</h2>
+      <p>Susun soal dan pengaturan, lalu buat <b>link + QR code</b>. Siswa memindai QR atau membuka link untuk masuk ke Dashboard Siswa dan mengerjakan kuis dengan gestur jari di perangkat masing-masing.</p>
+
+      <div class="sec">1 · Informasi kuis</div>
       <div class="row">
-        <div><label for="pName">Nama siswa / kelompok</label><input id="pName" placeholder="mis. Kelompok 1"></div>
+        <div><label for="qTitle">Judul kuis</label><input id="qTitle" placeholder="mis. Kuis Bilangan Bulat Kelas 7A"></div>
+        <div><label for="qGuru">Guru / kelas</label><input id="qGuru" placeholder="mis. Bu Rina · 7A"></div>
+        <div><label for="qWa">No. WhatsApp guru (opsional)</label><input id="qWa" inputmode="tel" placeholder="mis. 081234567890"></div>
+      </div>
+      <p class="help">Jika nomor WhatsApp diisi, siswa bisa mengirim hasilnya langsung ke WhatsApp Anda setelah selesai.</p>
+
+      <div class="sec">2 · Pengaturan</div>
+      <div class="row">
         <div><label for="pTime">Waktu per soal (detik)</label><input id="pTime" type="number" min="5" max="300" value="30"></div>
         <div><label for="pHold">Tahan gestur (detik)</label><input id="pHold" type="number" min="0.3" max="5" step="0.1" value="1"></div>
         <div><label for="pPts">Poin per soal benar</label><input id="pPts" type="number" min="1" max="100" value="10"></div>
@@ -90,11 +176,39 @@ label{display:block;font-size:14px;color:var(--mute);margin-bottom:6px}
       <label class="chk"><input type="checkbox" id="pShufO"> Acak urutan pilihan jawaban</label>
       <label class="chk"><input type="checkbox" id="pAuto" checked> Lanjut otomatis 4 detik setelah menjawab</label>
       <label class="chk"><input type="checkbox" id="pClick"> Izinkan klik pada pilihan (mode uji coba)</label>
-      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px">
-        <button class="pri" id="btnStart">Mulai kuis</button>
-        <span class="msg" id="setupMsg"></span>
+
+      <div class="sec">3 · Bagikan ke siswa</div>
+      <div class="btns">
+        <button class="pri" id="btnMake">🔗 Buat link &amp; QR siswa</button>
       </div>
+      <div class="msg" id="setupMsg"></div>
+
+      <div class="share hide" id="share">
+        <h3>Link kuis siap dibagikan</h3>
+        <div class="qrbox">
+          <canvas id="qrSmall" width="220" height="220" aria-label="QR code menuju laman kuis siswa"></canvas>
+          <div>
+            <label for="shareLink">Link Dashboard Siswa</label>
+            <div class="linkrow"><input id="shareLink" readonly><button id="btnCopyLink">Salin</button></div>
+            <div class="btns">
+              <button class="pri" id="btnShowQR">Tampilkan QR di layar</button>
+              <button id="btnDlQR">Unduh QR (PNG)</button>
+              <button id="btnWaShare">Bagikan via WhatsApp</button>
+              <button class="ghost" id="btnOpenStu">Buka laman siswa</button>
+            </div>
+            <div class="msg" id="shareMsg"></div>
+          </div>
+        </div>
+        <p class="help">Soal tersimpan di dalam link. Jika soal atau pengaturan diubah, klik "Buat link &amp; QR siswa" lagi dan bagikan link yang baru.</p>
+      </div>
+
+      <div class="sec">Atau main di perangkat ini</div>
+      <div class="row">
+        <div><label for="pName">Nama siswa / kelompok</label><input id="pName" placeholder="mis. Kelompok 1"></div>
+      </div>
+      <div class="btns"><button id="btnPlay">▶ Main di perangkat ini</button></div>
     </section>
+
     <section class="card">
       <div class="tabs">
         <button class="on" data-tab="tEdit">Bank soal</button>
@@ -110,16 +224,16 @@ label{display:block;font-size:14px;color:var(--mute);margin-bottom:6px}
           <button class="ghost hide" id="btnUndo">Batalkan unggahan</button>
           <button id="btnCheck">Periksa soal</button>
           <button class="ghost" id="btnReset">Kembalikan contoh</button>
-          <button class="ghost" id="btnTitle">Ganti judul</button>
         </div>
         <div class="msg" id="bankMsg"></div>
       </div>
       <div id="tBoard" class="hide">
+        <p class="help">Papan skor ini hanya mencatat permainan di perangkat ini. Hasil siswa yang bermain di HP masing-masing dikirim lewat WhatsApp.</p>
         <table class="board"><thead><tr><th>#</th><th>Nama</th><th>Skor</th><th>Benar</th><th>Rata² waktu</th></tr></thead><tbody id="boardBody"></tbody></table>
         <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap"><button class="ghost" id="btnClearBoard">Kosongkan papan skor</button></div>
       </div>
       <div id="tHelp" class="hide help" style="font-size:15px;color:var(--ink)">
-<pre style="background:#0d1122;padding:12px;border-radius:10px;white-space:pre-wrap;font-size:14px">Topik: Aljabar
+<pre style="background:var(--panel2);padding:12px;border-radius:10px;white-space:pre-wrap;font-size:14px">Topik: Aljabar
 Nilai x dari 2x − 5 = 11 adalah ...
 A. 3
 B. 6
@@ -128,39 +242,68 @@ D. 16
 Pembahasan: 2x = 16, jadi x = 8.</pre>
         <p><b>Unggah PDF:</b> soal di PDF cukup bernomor (1., 2., …) dengan pilihan A.–D. Kunci jawaban bisa ditulis dengan salah satu cara: tanda * di belakang pilihan, baris <b>Kunci: B</b> di bawah soal, atau bagian <b>Kunci Jawaban</b> di akhir dokumen (mis. 1. B 2. C 3. A). PDF harus berisi teks (bukan hasil scan/foto). Hasil konversi muncul di kotak bank soal untuk diperiksa sebelum dipakai.</p>
         <p>Baris <b>Topik:</b> dan <b>Pembahasan:</b> boleh dikosongkan. Topik dipakai untuk rekap penguasaan per indikator di akhir kuis. Bank soal tersimpan otomatis di browser ini.</p>
+        <p><b>Panjang link:</b> makin banyak soal dan pembahasan, makin padat QR code-nya. Untuk QR yang mudah dipindai, gunakan sekitar 10–15 soal dengan pembahasan singkat.</p>
       </div>
     </section>
   </div>
 </main>
 
-<!-- QUIZ -->
-<style>
-.quiz{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:16px}
-@media(max-width:900px){.quiz{grid-template-columns:minmax(0,1fr)}}
-.cam{position:relative;border-radius:14px;overflow:hidden;background:#000;aspect-ratio:4/3}
-.cam video,.cam canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scaleX(-1)}
-.camTag{position:absolute;left:10px;top:10px;background:#000a;padding:4px 10px;border-radius:8px;font-size:13px}
-.big{position:absolute;right:12px;top:10px;font:700 54px "Space Grotesk";text-shadow:0 2px 10px #000}
-.hold{margin-top:12px}
-.hold .lab{display:flex;justify-content:space-between;font-size:14px;color:var(--mute)}
-.hbar{height:10px;background:var(--panel2);border-radius:9px;overflow:hidden;margin-top:6px}
-.hbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--acc),var(--ok))}
-.topic{display:inline-block;background:#2a2f6a;color:#c9d2ff;border-radius:8px;padding:4px 10px;font-size:13px}
-.qtext{font:600 clamp(22px,2.6vw,34px)/1.3 "Space Grotesk";margin:18px 0 22px;min-height:3em}
-.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-@media(max-width:560px){.opts{grid-template-columns:minmax(0,1fr)}}
-.opt{display:flex;gap:14px;align-items:center;text-align:left;background:var(--panel2);border:2px solid transparent;border-radius:14px;padding:14px;min-height:76px;transition:border-color .15s,transform .15s}
-.opt .L{flex:none;width:46px;height:46px;border-radius:12px;display:grid;place-items:center;font:700 22px "Space Grotesk";color:#fff}
-.opt .t{font-size:clamp(17px,1.6vw,22px);font-weight:600}
-.opt small{display:block;color:var(--mute);font-size:13px;font-weight:400}
-.opt.aim{border-color:var(--ink);transform:scale(1.02)}
-.opt.ok{border-color:var(--ok);background:#123a33}
-.opt.bad{border-color:var(--bad);background:#3d1824}
-.fb{margin-top:14px;border-radius:14px;padding:14px 16px;background:var(--panel2);display:flex;gap:12px;align-items:flex-start;min-height:64px}
-.fb.ok{background:#123a33}.fb.bad{background:#3d1824}
-.fb b{display:block;font-size:17px}
-.fb .sp{flex:1}
-</style>
+<div id="qrOverlay" class="hide" role="dialog" aria-label="QR code kuis">
+  <button id="btnCloseQR">Tutup ✕</button>
+  <h2 id="ovTitle"></h2>
+  <canvas id="qrBig"></canvas>
+  <p>Pindai QR code ini dengan kamera HP untuk mulai kuis</p>
+</div>
+
+<!-- ============ DASHBOARD SISWA ============ -->
+<main class="wrap hide" id="vStudent">
+  <div class="stu">
+    <section class="card hero hide" id="sErr">
+      <h2>Link kuis tidak valid</h2>
+      <p>Link ini rusak atau tidak lengkap. Minta guru membagikan ulang link atau QR code kuis.</p>
+    </section>
+    <div id="sBody" class="stu" style="padding:0">
+    <section class="band">
+      <span class="role">Dashboard Siswa</span>
+      <h2 id="sTitle"></h2>
+      <p id="sGuru"></p>
+      <div class="chips" id="sChips"></div>
+    </section>
+
+    <section class="card">
+      <div class="sec" style="margin-top:0">Langkah 1 · Baca petunjuk</div>
+      <ol class="steps">
+        <li><span><b>Siapkan kamera.</b> Duduk 50–100 cm dari kamera, pastikan cahaya cukup dan seluruh telapak tangan terlihat. Klik <b>Izinkan</b> saat browser meminta akses kamera.</span></li>
+        <li><span><b>Kepalkan tangan ✊ (netral)</b> setiap kali soal baru muncul. Jawaban baru bisa dipilih setelah tangan netral.</span></li>
+        <li><span><b>Acungkan jari sesuai pilihan</b> lalu tahan sampai bilah di bawah kamera terisi penuh (100%). Jawaban terkunci dan tidak bisa diubah.</span></li>
+        <li><span><b>Baca pembahasan</b>, lalu <b>acungkan jempol 👍</b> untuk lanjut ke soal berikutnya.</span></li>
+        <li><span><b>Kerjakan semua soal.</b> Tiap soal punya batas waktu; jika waktu habis, soal dihitung kosong dan kuis berlanjut. Kuis selesai setelah soal terakhir.</span></li>
+        <li><span><b>Kirim hasil.</b> Di akhir kuis, kirim hasilmu ke guru sesuai petunjuk di layar.</span></li>
+      </ol>
+      <div class="sec">Gestur jawaban</div>
+      <div class="gest">
+        <div style="border-top:4px solid var(--cA)"><span class="k">A</span><small>1 jari<br>telunjuk</small></div>
+        <div style="border-top:4px solid var(--cB)"><span class="k">B</span><small>2 jari<br>telunjuk–tengah</small></div>
+        <div style="border-top:4px solid var(--cC)"><span class="k">C</span><small>3 jari<br>telunjuk–manis</small></div>
+        <div style="border-top:4px solid var(--cD)"><span class="k">D</span><small>4 jari<br>telunjuk–kelingking</small></div>
+      </div>
+      <p class="help">Tanpa kamera? Tekan tombol 1–4 di keyboard untuk menjawab dan Enter untuk lanjut.</p>
+    </section>
+
+    <section class="card">
+      <div class="sec" style="margin-top:0">Langkah 2 · Isi identitas &amp; mulai</div>
+      <div class="row">
+        <div><label for="sName">Nama lengkap / kelompok</label><input id="sName" placeholder="Tulis namamu" autocomplete="name"></div>
+      </div>
+      <label class="agree"><input type="checkbox" id="sAgree"> Saya sudah membaca petunjuk dan siap mengerjakan semua soal.</label>
+      <div class="btns"><button class="pri" id="btnStuStart" disabled>Mulai kuis ▶</button></div>
+      <div class="msg" id="stuMsg"></div>
+    </section>
+    </div>
+  </div>
+</main>
+
+<!-- ============ KUIS ============ -->
 <main class="wrap hide" id="vQuiz">
   <div class="quiz">
     <section class="card">
@@ -186,22 +329,7 @@ Pembahasan: 2x = 16, jadi x = 8.</pre>
   </div>
 </main>
 
-<!-- RESULT -->
-<style>
-.res{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:16px}
-@media(max-width:900px){.res{grid-template-columns:minmax(0,1fr)}}
-.kpi{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:16px 0}
-.kpi div{background:var(--panel2);border-radius:14px;padding:14px}
-.kpi .num{font-size:36px;display:block}
-.kpi small{color:var(--mute)}
-.tp{margin:10px 0}
-.tp .lab{display:flex;justify-content:space-between;font-size:14px}
-.tp .hbar i{background:var(--ok)}
-.items{width:100%;border-collapse:collapse;font-size:14px}
-.items td,.items th{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
-.items th{color:var(--mute);font-weight:500}
-.scroll{overflow-x:auto}
-</style>
+<!-- ============ HASIL ============ -->
 <main class="wrap hide" id="vResult">
   <div class="res">
     <section class="card">
@@ -214,7 +342,8 @@ Pembahasan: 2x = 16, jadi x = 8.</pre>
       </div>
       <h3 style="font-size:18px">Penguasaan per topik</h3>
       <div id="rTopics"></div>
-      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:16px">
+      <div class="btns" style="margin-top:16px">
+        <button class="okb hide" id="btnWA">Kirim hasil ke guru (WhatsApp)</button>
         <button class="pri" id="btnAgain">Peserta berikutnya</button>
         <button id="btnCSV">Unduh CSV</button>
         <button class="ghost" id="btnCopy">Salin hasil</button>
@@ -229,123 +358,65 @@ Pembahasan: 2x = 16, jadi x = 8.</pre>
 </main>
 
 <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands@0.4.1675469240/hands.js" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
 <script>
 {
-const $=id=>document.getElementById(id);
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const LS={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const $=function(id){return document.getElementById(id)};
+const esc=function(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
+const LS={get:function(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set:function(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 const LET=['A','B','C','D'], COL=['var(--cA)','var(--cB)','var(--cC)','var(--cD)'];
 const HINT=['1 jari (telunjuk)','2 jari (telunjuk–tengah)','3 jari (telunjuk–manis)','4 jari (telunjuk–kelingking)'];
+const DEF_TITLE='Kuis Gestur Matematika';
 
-const SAMPLE=`Topik: Bilangan Bulat
-Hasil dari −8 + 15 − (−3) adalah ...
-A. 4
-B. 10 *
-C. −10
-D. 26
-Pembahasan: −8 + 15 = 7, lalu 7 − (−3) = 7 + 3 = 10.
+const SAMPLE=[
+'Topik: Bilangan Bulat','Hasil dari −8 + 15 − (−3) adalah ...','A. 4','B. 10 *','C. −10','D. 26','Pembahasan: −8 + 15 = 7, lalu 7 − (−3) = 7 + 3 = 10.','',
+'Topik: FPB dan KPK','KPK dari 12 dan 18 adalah ...','A. 6','B. 24','C. 36 *','D. 72','Pembahasan: 12 = 2² × 3 dan 18 = 2 × 3². KPK = 2² × 3² = 36.','',
+'Topik: Aljabar','Bentuk sederhana dari 3x + 5y − x + 2y adalah ...','A. 2x + 7y *','B. 4x + 7y','C. 2x + 3y','D. 3x + 7y','Pembahasan: Kelompokkan suku sejenis: (3x − x) + (5y + 2y) = 2x + 7y.','',
+'Topik: Persamaan Linear','Nilai x yang memenuhi 2x − 5 = 11 adalah ...','A. 3','B. 6','C. 8 *','D. 16','Pembahasan: 2x = 11 + 5 = 16, sehingga x = 8.','',
+'Topik: Pecahan','3/4 dari 60 adalah ...','A. 15','B. 40','C. 45 *','D. 80','Pembahasan: 60 : 4 = 15, lalu 15 × 3 = 45.','',
+'Topik: Geometri','Keliling lingkaran berjari-jari 7 cm (π = 22/7) adalah ...','A. 22 cm','B. 44 cm *','C. 154 cm','D. 88 cm','Pembahasan: K = 2πr = 2 × 22/7 × 7 = 44 cm. (154 cm² adalah luasnya.)','',
+'Topik: Geometri','Luas persegi panjang dengan panjang 12 cm dan lebar 5 cm adalah ...','A. 17 cm²','B. 34 cm²','C. 120 cm²','D. 60 cm² *','Pembahasan: L = p × l = 12 × 5 = 60 cm². (34 cm adalah kelilingnya.)','',
+'Topik: Geometri','Dua sudut segitiga besarnya 50° dan 60°. Besar sudut ketiga adalah ...','A. 70° *','B. 80°','C. 90°','D. 110°','Pembahasan: Jumlah sudut segitiga 180°, jadi 180° − (50° + 60°) = 70°.','',
+'Topik: Persamaan Garis Lurus','Gradien garis y = 3x − 4 adalah ...','A. −4','B. 3 *','C. 4','D. −3','Pembahasan: Pada bentuk y = mx + c, gradien adalah m, yaitu 3.','',
+'Topik: Statistika','Rata-rata dari data 6, 7, 8, 9, 10 adalah ...','A. 7','B. 7,5','C. 9','D. 8 *','Pembahasan: Jumlah data 40 dibagi banyak data 5, hasilnya 8.'
+].join('\n');
 
-Topik: FPB dan KPK
-KPK dari 12 dan 18 adalah ...
-A. 6
-B. 24
-C. 36 *
-D. 72
-Pembahasan: 12 = 2² × 3 dan 18 = 2 × 3². KPK = 2² × 3² = 36.
+let MODE='teacher', STU=null, S=null;
 
-Topik: Aljabar
-Bentuk sederhana dari 3x + 5y − x + 2y adalah ...
-A. 2x + 7y *
-B. 4x + 7y
-C. 2x + 3y
-D. 3x + 7y
-Pembahasan: Kelompokkan suku sejenis: (3x − x) + (5y + 2y) = 2x + 7y.
-
-Topik: Persamaan Linear
-Nilai x yang memenuhi 2x − 5 = 11 adalah ...
-A. 3
-B. 6
-C. 8 *
-D. 16
-Pembahasan: 2x = 11 + 5 = 16, sehingga x = 8.
-
-Topik: Pecahan
-3/4 dari 60 adalah ...
-A. 15
-B. 40
-C. 45 *
-D. 80
-Pembahasan: 60 : 4 = 15, lalu 15 × 3 = 45.
-
-Topik: Geometri
-Keliling lingkaran berjari-jari 7 cm (π = 22/7) adalah ...
-A. 22 cm
-B. 44 cm *
-C. 154 cm
-D. 88 cm
-Pembahasan: K = 2πr = 2 × 22/7 × 7 = 44 cm. (154 cm² adalah luasnya.)
-
-Topik: Geometri
-Luas persegi panjang dengan panjang 12 cm dan lebar 5 cm adalah ...
-A. 17 cm²
-B. 34 cm²
-C. 120 cm²
-D. 60 cm² *
-Pembahasan: L = p × l = 12 × 5 = 60 cm². (34 cm adalah kelilingnya.)
-
-Topik: Geometri
-Dua sudut segitiga besarnya 50° dan 60°. Besar sudut ketiga adalah ...
-A. 70° *
-B. 80°
-C. 90°
-D. 110°
-Pembahasan: Jumlah sudut segitiga 180°, jadi 180° − (50° + 60°) = 70°.
-
-Topik: Persamaan Garis Lurus
-Gradien garis y = 3x − 4 adalah ...
-A. −4
-B. 3 *
-C. 4
-D. −3
-Pembahasan: Pada bentuk y = mx + c, gradien adalah m, yaitu 3.
-
-Topik: Statistika
-Rata-rata dari data 6, 7, 8, 9, 10 adalah ...
-A. 7
-B. 7,5
-C. 9
-D. 8 *
-Pembahasan: Jumlah data 40 dibagi banyak data 5, hasilnya 8.`;
+/* ---------- tampilan ---------- */
+function show(v){['vTeacher','vStudent','vQuiz','vResult'].forEach(function(id){$(id).classList.toggle('hide',id!==v)});
+  document.querySelectorAll('.qonly').forEach(function(e){e.classList.toggle('hide',v!=='vQuiz')})}
+function setHeader(title,role){$('hTitle').textContent=title;$('hRole').textContent=role;document.title=title+' · '+role}
 
 /* ---------- bank soal ---------- */
 function parse(txt){
-  const blocks=txt.replace(/\r/g,'').split(/\n\s*\n/).map(b=>b.trim()).filter(Boolean);
+  const blocks=String(txt||'').replace(/\r/g,'').split(/\n\s*\n/).map(function(b){return b.trim()}).filter(Boolean);
   const qs=[],errs=[];
-  blocks.forEach((b,bi)=>{
-    const q={topic:'Umum',text:'',opts:[],key:-1,exp:''};
-    b.split('\n').map(l=>l.trim()).filter(Boolean).forEach(l=>{
+  blocks.forEach(function(b,bi){
+    const q={no:bi+1,topic:'Umum',text:'',opts:[],key:-1,exp:''};
+    b.split('\n').map(function(l){return l.trim()}).filter(Boolean).forEach(function(l){
       let m;
       if(m=l.match(/^topik\s*:\s*(.*)$/i)) q.topic=m[1]||'Umum';
       else if(m=l.match(/^pembahasan\s*:\s*(.*)$/i)) q.exp=m[1];
       else if(m=l.match(/^([A-Da-d])[.)]\s*(.*)$/)){
-        let t=m[2], star=/\*\s*$/.test(t); t=t.replace(/\*\s*$/,'').trim();
+        let t=m[2]; const star=/\*\s*$/.test(t); t=t.replace(/\*\s*$/,'').trim();
         if(star) q.key=q.opts.length; q.opts.push(t);
       } else q.text+=(q.text?' ':'')+l;
     });
-    if(!q.text) errs.push(`Soal ${bi+1}: teks soal kosong`);
-    else if(q.opts.length<2||q.opts.length>4) errs.push(`Soal ${bi+1}: butuh 2–4 pilihan (A–D)`);
-    else if(q.key<0) errs.push(`Soal ${bi+1}: belum ada tanda * pada jawaban benar`);
+    if(!q.text) errs.push('Soal '+(bi+1)+': teks soal kosong');
+    else if(q.opts.length<2||q.opts.length>4) errs.push('Soal '+(bi+1)+': butuh 2–4 pilihan (A–D)');
+    else if(q.key<0) errs.push('Soal '+(bi+1)+': belum ada tanda * pada jawaban benar');
     else qs.push(q);
   });
-  return {qs,errs};
+  return {qs:qs,errs:errs};
 }
 const bank=$('bank');
 bank.value=LS.get('gq_bank',SAMPLE);
-bank.addEventListener('input',()=>LS.set('gq_bank',bank.value));
+bank.addEventListener('input',function(){LS.set('gq_bank',bank.value);markStale()});
 function checkBank(){
-  const {qs,errs}=parse(bank.value);
-  $('bankMsg').innerHTML=errs.length?`<span style="color:var(--bad)">${errs.map(esc).join('<br>')}</span>`:`<span style="color:var(--ok)">${qs.length} soal siap dipakai.</span>`;
-  return {qs,errs};
+  const r=parse(bank.value);
+  $('bankMsg').innerHTML=r.errs.length?'<span style="color:var(--bad)">'+r.errs.map(esc).join('<br>')+'</span>':'<span style="color:var(--ok)">'+r.qs.length+' soal siap dipakai.</span>';
+  return r;
 }
 $('btnCheck').onclick=checkBank;
 
@@ -353,11 +424,11 @@ $('btnCheck').onclick=checkBank;
 const PDFJS='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/';
 let prevBank=null;
 function loadPdfJs(){
-  return new Promise((ok,no)=>{
+  return new Promise(function(ok,no){
     if(window.pdfjsLib)return ok(window.pdfjsLib);
     const s=document.createElement('script');s.src=PDFJS+'pdf.min.js';
-    s.onload=()=>{pdfjsLib.GlobalWorkerOptions.workerSrc=PDFJS+'pdf.worker.min.js';ok(pdfjsLib)};
-    s.onerror=()=>no(new Error('Pustaka PDF gagal dimuat. Periksa koneksi internet.'));
+    s.onload=function(){pdfjsLib.GlobalWorkerOptions.workerSrc=PDFJS+'pdf.worker.min.js';ok(pdfjsLib)};
+    s.onerror=function(){no(new Error('Pustaka PDF gagal dimuat. Periksa koneksi internet.'))};
     document.head.appendChild(s);
   });
 }
@@ -366,27 +437,27 @@ async function pdfToLines(file){
   const pdf=await lib.getDocument({data:await file.arrayBuffer()}).promise;
   const out=[];
   for(let p=1;p<=pdf.numPages;p++){
-    $('bankMsg').textContent=`Membaca halaman ${p} dari ${pdf.numPages}…`;
+    $('bankMsg').textContent='Membaca halaman '+p+' dari '+pdf.numPages+'…';
     const tc=await (await pdf.getPage(p)).getTextContent();
     const rows=[];
-    tc.items.forEach(it=>{
+    tc.items.forEach(function(it){
       if(!it.str.trim())return;
       const y=it.transform[5],x=it.transform[4];
-      let r=rows.find(r=>Math.abs(r.y-y)<3);
-      if(!r){r={y,items:[]};rows.push(r)}
-      r.items.push({x,s:it.str});
+      let r=rows.find(function(r){return Math.abs(r.y-y)<3});
+      if(!r){r={y:y,items:[]};rows.push(r)}
+      r.items.push({x:x,s:it.str});
     });
-    rows.sort((a,b)=>b.y-a.y).forEach(r=>out.push(r.items.sort((a,b)=>a.x-b.x).map(i=>i.s).join(' ').replace(/\s+/g,' ').trim()));
+    rows.sort(function(a,b){return b.y-a.y}).forEach(function(r){out.push(r.items.sort(function(a,b){return a.x-b.x}).map(function(i){return i.s}).join(' ').replace(/\s+/g,' ').trim())});
   }
   return out;
 }
 function linesToBank(raw){
   // pisahkan pilihan yang berderet dalam satu baris: "A. 3 B. 6 C. 8 D. 16"
   let lines=[];
-  raw.forEach(l=>l.replace(/\s+(?=[A-Da-d][.)]\s)/g,'\n').split('\n').forEach(x=>{x=x.trim();if(x)lines.push(x)}));
+  raw.forEach(function(l){l.replace(/\s+(?=[A-Da-d][.)]\s)/g,'\n').split('\n').forEach(function(x){x=x.trim();if(x)lines.push(x)})});
   // bagian kunci jawaban di akhir dokumen
   const keyMap={};
-  const ki=lines.findIndex(l=>/^kunci\s*jawaban\b/i.test(l));
+  const ki=lines.findIndex(function(l){return /^kunci\s*jawaban\b/i.test(l)});
   if(ki>=0){
     const tail=lines.slice(ki).join(' ');
     let m;const re=/(\d+)\s*[.):\-]?\s*([A-Da-d])\b/g;
@@ -395,11 +466,11 @@ function linesToBank(raw){
   }
   const qs=[];let q=null,topic='',mode='text';
   const L='ABCD';
-  lines.forEach(l=>{
+  lines.forEach(function(l){
     let m;
     if(m=l.match(/^topik\s*:\s*(.*)$/i)){topic=m[1].trim();return}
     if(m=l.match(/^(\d+)\s*[.)]\s*(.*)$/)){
-      q={no:+m[1],topic,text:m[2],opts:[],key:-1,exp:''};qs.push(q);mode='text';return}
+      q={no:+m[1],topic:topic,text:m[2],opts:[],key:-1,exp:''};qs.push(q);mode='text';return}
     if(!q)return;
     if(m=l.match(/^(?:kunci|jawaban(?:\s*benar)?)\s*[:=]\s*([A-Da-d])\b/i)){q.key=L.indexOf(m[1].toUpperCase());return}
     if(m=l.match(/^(?:pembahasan|penyelesaian)\s*:?\s*(.*)$/i)){q.exp=m[1];mode='exp';return}
@@ -411,98 +482,201 @@ function linesToBank(raw){
     else q.text+=(q.text?' ':'')+l;
   });
   const noKey=[];
-  const txt=qs.filter(q=>q.opts.length>=2).map((q,i)=>{
+  const txt=qs.filter(function(q){return q.opts.length>=2}).map(function(q){
     if(q.key<0&&keyMap[q.no])q.key=L.indexOf(keyMap[q.no]);
     if(q.key<0)noKey.push(q.no);
-    return [q.topic?'Topik: '+q.topic:'',q.text,...q.opts.slice(0,4).map((o,j)=>`${L[j]}. ${o}${j===q.key?' *':''}`),q.exp.trim()?'Pembahasan: '+q.exp.trim():''].filter(Boolean).join('\n');
+    return [q.topic?'Topik: '+q.topic:'',q.text].concat(q.opts.slice(0,4).map(function(o,j){return L[j]+'. '+o+(j===q.key?' *':'')}),[q.exp.trim()?'Pembahasan: '+q.exp.trim():'']).filter(Boolean).join('\n');
   });
-  return {txt:txt.join('\n\n'),n:txt.length,noKey};
+  return {txt:txt.join('\n\n'),n:txt.length,noKey:noKey};
 }
-$('btnPdf').onclick=()=>$('pdfIn').click();
-$('pdfIn').onchange=async e=>{
+$('btnPdf').onclick=function(){$('pdfIn').click()};
+$('pdfIn').onchange=async function(e){
   const f=e.target.files[0];e.target.value='';if(!f)return;
   const msg=$('bankMsg');msg.textContent='Memproses '+f.name+'…';
   try{
     const lines=/\.txt$/i.test(f.name)?(await f.text()).split(/\r?\n/):await pdfToLines(f);
     const r=linesToBank(lines);
     if(!r.n){msg.innerHTML='<span style="color:var(--bad)">Tidak ada soal yang terbaca. Pastikan PDF berisi teks (bukan scan) dan soal bernomor dengan pilihan A–D.</span>';return}
-    prevBank=bank.value;bank.value=r.txt;LS.set('gq_bank',bank.value);$('btnUndo').classList.remove('hide');
+    prevBank=bank.value;bank.value=r.txt;LS.set('gq_bank',bank.value);$('btnUndo').classList.remove('hide');markStale();
     checkBank();
-    msg.innerHTML=`<span style="color:var(--ok)">${r.n} soal terbaca dari ${esc(f.name)}.</span>`+
-      (r.noKey.length?`<br><span style="color:var(--warn)">Kunci belum ditemukan untuk soal nomor ${r.noKey.join(', ')}. Tambahkan tanda * pada jawaban benar di kotak.</span>`:'')+
+    msg.innerHTML='<span style="color:var(--ok)">'+r.n+' soal terbaca dari '+esc(f.name)+'.</span>'+
+      (r.noKey.length?'<br><span style="color:var(--warn)">Kunci belum ditemukan untuk soal nomor '+r.noKey.join(', ')+'. Tambahkan tanda * pada jawaban benar di kotak.</span>':'')+
       '<br><span style="color:var(--mute)">Periksa hasil konversi (terutama simbol/pecahan) sebelum mulai.</span>';
   }catch(err){msg.innerHTML='<span style="color:var(--bad)">Gagal membaca file: '+esc(err.message||err)+'</span>'}
 };
-$('btnUndo').onclick=()=>{if(prevBank!=null){bank.value=prevBank;LS.set('gq_bank',bank.value);prevBank=null;$('btnUndo').classList.add('hide');checkBank()}};
-$('btnReset').onclick=()=>{bank.value=SAMPLE;LS.set('gq_bank',SAMPLE);checkBank()};
-let title=LS.get('gq_title','Kuis Gestur Matematika');
-const setTitle=()=>{document.querySelector('.top h1').textContent=title;document.title=title};setTitle();
-$('btnTitle').onclick=()=>{
-  const box=$('bankMsg');
-  box.innerHTML=`<div style="display:flex;gap:8px;margin-top:6px"><input id="tIn" value="${esc(title)}"><button class="pri" id="tOk">Simpan</button></div>`;
-  $('tOk').onclick=()=>{title=$('tIn').value.trim()||'Kuis Gestur Matematika';LS.set('gq_title',title);setTitle();box.textContent='Judul disimpan.'};
-};
-document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{
-  document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x===b));
-  ['tEdit','tBoard','tHelp'].forEach(id=>$(id).classList.toggle('hide',id!==b.dataset.tab));
-});
+$('btnUndo').onclick=function(){if(prevBank!=null){bank.value=prevBank;LS.set('gq_bank',bank.value);prevBank=null;$('btnUndo').classList.add('hide');markStale();checkBank()}};
+$('btnReset').onclick=function(){bank.value=SAMPLE;LS.set('gq_bank',SAMPLE);markStale();checkBank()};
+document.querySelectorAll('.tabs button').forEach(function(b){b.onclick=function(){
+  document.querySelectorAll('.tabs button').forEach(function(x){x.classList.toggle('on',x===b)});
+  ['tEdit','tBoard','tHelp'].forEach(function(id){$(id).classList.toggle('hide',id!==b.dataset.tab)});
+}});
+
+/* ---------- info & pengaturan guru (tersimpan) ---------- */
+const info=LS.get('gq_info',{title:LS.get('gq_title',''),guru:'',wa:''});
+$('qTitle').value=info.title||'';$('qGuru').value=info.guru||'';$('qWa').value=info.wa||'';
+['qTitle','qGuru','qWa'].forEach(function(id){$(id).addEventListener('input',function(){
+  LS.set('gq_info',{title:$('qTitle').value,guru:$('qGuru').value,wa:$('qWa').value});markStale()})});
 const setIds=['pTime','pHold','pPts','pShufQ','pShufO','pAuto','pClick'];
 const saved=LS.get('gq_set',{});
-setIds.forEach(id=>{const el=$(id);if(saved[id]!=null){el.type==='checkbox'?el.checked=saved[id]:el.value=saved[id]}
-  el.addEventListener('change',()=>{const s={};setIds.forEach(i=>{const e=$(i);s[i]=e.type==='checkbox'?e.checked:e.value});LS.set('gq_set',s)})});
+setIds.forEach(function(id){const el=$(id);if(saved[id]!=null){if(el.type==='checkbox')el.checked=saved[id];else el.value=saved[id]}
+  el.addEventListener('change',function(){const s={};setIds.forEach(function(i){const e=$(i);s[i]=e.type==='checkbox'?e.checked:e.value});LS.set('gq_set',s);markStale()})});
+
+function teacherCfg(){
+  return {title:$('qTitle').value.trim()||DEF_TITLE,guru:$('qGuru').value.trim(),wa:$('qWa').value.trim(),bank:bank.value,
+    T:Math.max(5,+$('pTime').value||30),hold:Math.max(.3,+$('pHold').value||1)*1000,pts:+$('pPts').value||10,
+    shufQ:$('pShufQ').checked,shufO:$('pShufO').checked,auto:$('pAuto').checked,click:$('pClick').checked};
+}
+function toPayload(c){return {v:1,t:c.title,g:c.guru,w:c.wa,T:c.T,h:c.hold/1000,p:c.pts,q:c.shufQ?1:0,o:c.shufO?1:0,a:c.auto?1:0,c:c.click?1:0,b:c.bank}}
+function fromPayload(P){
+  return {title:P.t||DEF_TITLE,guru:P.g||'',wa:P.w||'',bank:P.b||'',T:Math.max(5,+P.T||30),hold:Math.max(.3,+P.h||1)*1000,pts:+P.p||10,
+    shufQ:!!P.q,shufO:!!P.o,auto:P.a!==0,click:!!P.c};
+}
+
+/* ---------- link: kompres + base64url ---------- */
+function b64u(bytes){let s='';for(let i=0;i<bytes.length;i+=8192)s+=String.fromCharCode.apply(null,bytes.subarray(i,i+8192));
+  return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
+function unb64u(str){const s=atob(str.replace(/-/g,'+').replace(/_/g,'/'));const b=new Uint8Array(s.length);for(let i=0;i<s.length;i++)b[i]=s.charCodeAt(i);return b}
+async function pipe(bytes,stream){return new Uint8Array(await new Response(new Blob([bytes]).stream().pipeThrough(stream)).arrayBuffer())}
+async function pack(obj){
+  const bytes=new TextEncoder().encode(JSON.stringify(obj));
+  if(window.CompressionStream){try{return 'z'+b64u(await pipe(bytes,new CompressionStream('deflate-raw')))}catch(e){}}
+  return 'p'+b64u(bytes);
+}
+async function unpack(str){
+  str=decodeURIComponent(str||'').trim();
+  let bytes=unb64u(str.slice(1));
+  if(str[0]==='z')bytes=await pipe(bytes,new DecompressionStream('deflate-raw'));
+  return JSON.parse(new TextDecoder().decode(bytes));
+}
+
+/* ---------- QR code ---------- */
+function makeQR(text){
+  if(typeof qrcode==='undefined')throw new Error('Pustaka QR gagal dimuat. Periksa koneksi internet.');
+  const qr=qrcode(0,text.length<1000?'M':'L');qr.addData(text,'Byte');qr.make();return qr;
+}
+function drawQR(canvas,qr,scale,caption){
+  const n=qr.getModuleCount(),pad=4,size=(n+pad*2)*scale,capH=caption?Math.round(scale*12):0;
+  canvas.width=size;canvas.height=size+capH;
+  const c=canvas.getContext('2d');c.fillStyle='#fff';c.fillRect(0,0,canvas.width,canvas.height);c.fillStyle='#000';
+  for(let r=0;r<n;r++)for(let k=0;k<n;k++)if(qr.isDark(r,k))c.fillRect((k+pad)*scale,(r+pad)*scale,scale,scale);
+  if(caption){
+    c.fillStyle='#0F1B3D';c.textAlign='center';c.textBaseline='middle';
+    let fs=Math.round(scale*4.2);c.font='800 '+fs+'px "Plus Jakarta Sans",sans-serif';
+    while(c.measureText(caption[0]).width>size*.92&&fs>10){fs--;c.font='800 '+fs+'px "Plus Jakarta Sans",sans-serif'}
+    c.fillText(caption[0],size/2,size+capH*.3);
+    c.font='600 '+Math.round(scale*3)+'px "Plus Jakarta Sans",sans-serif';c.fillStyle='#5A6585';
+    c.fillText(caption[1],size/2,size+capH*.72);
+  }
+}
+let QR=null,LINK='',LINK_TITLE='';
+function markStale(){if(LINK&&!$('share').classList.contains('hide'))$('shareMsg').innerHTML='<span style="color:var(--warn)">Ada perubahan sejak link dibuat. Klik "Buat link &amp; QR siswa" lagi agar siswa mendapat versi terbaru.</span>'}
+
+$('btnMake').onclick=async function(){
+  const msg=$('setupMsg'),r=checkBank();
+  if(r.errs.length||!r.qs.length){msg.innerHTML='<span style="color:var(--bad)">Perbaiki bank soal dulu (lihat pesan di kotak bank soal).</span>';return}
+  if(!$('qTitle').value.trim()){msg.innerHTML='<span style="color:var(--bad)">Isi judul kuis dulu.</span>';$('qTitle').focus();return}
+  msg.textContent='Membuat link…';
+  const cfg=teacherCfg();
+  LINK=location.origin+location.pathname+'#q='+(await pack(toPayload(cfg)));LINK_TITLE=cfg.title;
+  $('shareLink').value=LINK;$('share').classList.remove('hide');$('shareMsg').textContent='';
+  try{
+    QR=makeQR(LINK);drawQR($('qrSmall'),QR,4);
+    ['btnShowQR','btnDlQR'].forEach(function(id){$(id).disabled=false});
+    const dense=QR.getModuleCount()>89;
+    msg.innerHTML='<span style="color:var(--ok)">Link untuk '+r.qs.length+' soal siap.</span>'+(dense?' <span style="color:var(--warn)">QR cukup padat; tampilkan besar di layar/proyektor atau bagikan link-nya.</span>':'');
+  }catch(e){
+    QR=null;['btnShowQR','btnDlQR'].forEach(function(id){$(id).disabled=true});
+    const c=$('qrSmall').getContext('2d');c.fillStyle='#fff';c.fillRect(0,0,220,220);
+    msg.innerHTML='<span style="color:var(--warn)">Link siap, tetapi soal terlalu panjang untuk QR code. Bagikan link-nya, atau kurangi jumlah soal/pembahasan.</span>';
+  }
+  $('share').scrollIntoView({behavior:'smooth',block:'nearest'});
+};
+$('btnCopyLink').onclick=async function(){
+  try{await navigator.clipboard.writeText(LINK);$('shareMsg').textContent='Link tersalin.'}
+  catch(e){$('shareLink').select();$('shareMsg').textContent='Tekan Ctrl+C untuk menyalin.'}
+};
+$('btnShowQR').onclick=function(){if(!QR)return;$('ovTitle').textContent=LINK_TITLE;drawQR($('qrBig'),QR,Math.max(4,Math.floor(900/(QR.getModuleCount()+8))));$('qrOverlay').classList.remove('hide')};
+$('btnCloseQR').onclick=function(){$('qrOverlay').classList.add('hide')};
+$('btnDlQR').onclick=function(){
+  if(!QR)return;const cv=document.createElement('canvas');
+  drawQR(cv,QR,Math.max(6,Math.floor(1100/(QR.getModuleCount()+8))),[LINK_TITLE,'Pindai untuk mulai kuis']);
+  cv.toBlob(function(b){const a=document.createElement('a');a.href=URL.createObjectURL(b);
+    a.download='QR-'+LINK_TITLE.replace(/[^\w-]+/g,'_').slice(0,60)+'.png';document.body.appendChild(a);a.click();a.remove();
+    $('shareMsg').textContent='QR code diunduh.'},'image/png');
+};
+$('btnWaShare').onclick=function(){window.open('https://wa.me/?text='+encodeURIComponent(LINK_TITLE+'\nKerjakan kuis di sini:\n'+LINK),'_blank')};
+$('btnOpenStu').onclick=function(){window.open(LINK,'_blank')};
 
 /* ---------- papan skor ---------- */
 function drawBoard(){
-  const b=LS.get('gq_board',[]).sort((x,y)=>y.skor-x.skor||x.rata-y.rata).slice(0,15);
-  $('boardBody').innerHTML=b.length?b.map((r,i)=>`<tr><td>${i+1}</td><td>${esc(r.nama)}</td><td><b>${r.skor}</b></td><td>${r.benar}/${r.total}</td><td>${r.rata.toFixed(1)}s</td></tr>`).join(''):'<tr><td colspan="5" style="color:var(--mute)">Belum ada peserta.</td></tr>';
+  const b=LS.get('gq_board',[]).sort(function(x,y){return y.skor-x.skor||x.rata-y.rata}).slice(0,15);
+  $('boardBody').innerHTML=b.length?b.map(function(r,i){return '<tr><td>'+(i+1)+'</td><td>'+esc(r.nama)+'</td><td><b>'+r.skor+'</b></td><td>'+r.benar+'/'+r.total+'</td><td>'+r.rata.toFixed(1)+'s</td></tr>'}).join(''):'<tr><td colspan="5" style="color:var(--mute)">Belum ada peserta.</td></tr>';
 }
 drawBoard();
-$('btnClearBoard').onclick=()=>{LS.set('gq_board',[]);drawBoard()};
+$('btnClearBoard').onclick=function(){LS.set('gq_board',[]);drawBoard()};
 
 /* ---------- suara ---------- */
 let sound=true,actx=null;
-$('btnSound').onclick=()=>{sound=!sound;$('btnSound').textContent=sound?'🔊 Suara':'🔇 Senyap'};
+$('btnSound').onclick=function(){sound=!sound;$('btnSound').textContent=sound?'🔊 Suara':'🔇 Senyap'};
 function beep(type){
   if(!sound)return;
   try{actx=actx||new AudioContext();const t=actx.currentTime;
     const notes=type==='ok'?[660,880]:type==='bad'?[300,220]:[520];
-    notes.forEach((f,i)=>{const o=actx.createOscillator(),g=actx.createGain();o.type='sine';o.frequency.value=f;
+    notes.forEach(function(f,i){const o=actx.createOscillator(),g=actx.createGain();o.type='sine';o.frequency.value=f;
       g.gain.setValueAtTime(.0001,t+i*.12);g.gain.exponentialRampToValueAtTime(.25,t+i*.12+.02);g.gain.exponentialRampToValueAtTime(.0001,t+i*.12+.18);
       o.connect(g).connect(actx.destination);o.start(t+i*.12);o.stop(t+i*.12+.2)});
   }catch(e){}
 }
-$('btnFull').onclick=()=>{try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}catch(e){}};
+$('btnFull').onclick=function(){try{if(document.fullscreenElement)document.exitFullscreen();else document.documentElement.requestFullscreen()}catch(e){}};
+
+/* ---------- dashboard siswa ---------- */
+function renderStudent(){
+  setHeader(STU.title,'Dashboard Siswa');
+  $('sTitle').textContent=STU.title;
+  $('sGuru').textContent=STU.guru?'Guru / kelas: '+STU.guru:'';
+  $('sChips').innerHTML='<span><b>'+STU.n+'</b>soal</span><span><b>'+STU.T+'</b>detik / soal</span><span><b>'+STU.pts+'</b>poin / soal benar</span>';
+  $('sName').value=LS.get('gq_stuName','');$('sAgree').checked=false;stuReady();
+  show('vStudent');window.scrollTo(0,0);
+}
+function stuReady(){$('btnStuStart').disabled=!($('sAgree').checked&&$('sName').value.trim())}
+$('sAgree').addEventListener('change',stuReady);$('sName').addEventListener('input',stuReady);
+$('btnStuStart').onclick=function(){
+  const name=$('sName').value.trim();
+  if(!$('sAgree').checked){$('stuMsg').innerHTML='<span style="color:var(--bad)">Baca petunjuk dan centang persetujuan dulu.</span>';return}
+  if(!name){$('stuMsg').innerHTML='<span style="color:var(--bad)">Tulis namamu dulu.</span>';$('sName').focus();return}
+  LS.set('gq_stuName',name);$('stuMsg').textContent='';
+  startQuiz(Object.assign({},STU,{name:name,mode:'student'}));
+};
+$('sName').addEventListener('keydown',function(e){if(e.key==='Enter')$('btnStuStart').click()});
 
 /* ---------- state kuis ---------- */
-let S=null;
-const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
-function show(v){['vSetup','vQuiz','vResult'].forEach(id=>$(id).classList.toggle('hide',id!==v));
-  document.querySelectorAll('.qonly').forEach(e=>e.classList.toggle('hide',v!=='vQuiz'))}
-
-$('btnStart').onclick=async()=>{
-  const {qs,errs}=checkBank();
-  if(errs.length||!qs.length){$('setupMsg').innerHTML='<span style="color:var(--bad)">Perbaiki bank soal dulu.</span>';return}
-  let list=qs.map(q=>{
-    let idx=q.opts.map((_,i)=>i); if($('pShufO').checked) shuffle(idx);
-    return {...q,opts:idx.map(i=>q.opts[i]),key:idx.indexOf(q.key)};
+const shuffle=function(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));const t=a[i];a[i]=a[j];a[j]=t}return a};
+$('btnPlay').onclick=function(){
+  const r=checkBank();
+  if(r.errs.length||!r.qs.length){$('setupMsg').innerHTML='<span style="color:var(--bad)">Perbaiki bank soal dulu.</span>';return}
+  startQuiz(Object.assign(teacherCfg(),{name:$('pName').value.trim()||'Peserta',mode:'teacher'}));
+};
+async function startQuiz(cfg){
+  const qs=parse(cfg.bank).qs;
+  let list=qs.map(function(q){
+    const idx=q.opts.map(function(_,i){return i}); if(cfg.shufO) shuffle(idx);
+    return Object.assign({},q,{opts:idx.map(function(i){return q.opts[i]}),key:idx.indexOf(q.key)});
   });
-  if($('pShufQ').checked) shuffle(list);
-  S={name:$('pName').value.trim()||'Peserta',qs:list,i:0,score:0,log:[],
-     T:Math.max(5,+$('pTime').value||30),hold:Math.max(.3,+$('pHold').value||1)*1000,pts:+$('pPts').value||10,
-     auto:$('pAuto').checked,click:$('pClick').checked};
-  show('vQuiz');
+  if(cfg.shufQ) shuffle(list);
+  S=Object.assign({},cfg,{qs:list,i:0,score:0,log:[]});
+  $('btnQuit').classList.toggle('hide',cfg.mode==='student');
+  show('vQuiz');window.scrollTo(0,0);
   await startCam();
   loadQ();
-};
-
+}
 function loadQ(){
   const q=S.qs[S.i];
   S.locked=false;S.needNeutral=true;S.cand=-1;S.holdT=0;S.start=performance.now();S.left=S.T;S.nextHold=0;
   clearTimeout(S.autoT);
-  $('qPos').textContent=`${S.i+1}/${S.qs.length}`;$('score').textContent=S.score;
+  $('qPos').textContent=(S.i+1)+'/'+S.qs.length;$('score').textContent=S.score;
   $('qTopic').textContent=q.topic;$('qText').textContent=q.text;
-  $('opts').innerHTML=q.opts.map((o,i)=>`<button class="opt" data-i="${i}" ${S.click?'':'tabindex="-1"'}><span class="L" style="background:${COL[i]}">${LET[i]}</span><span><span class="t"></span><small>✋ ${HINT[i]}</small></span></button>`).join('');
-  [...$('opts').children].forEach((b,i)=>{b.querySelector('.t').textContent=q.opts[i];b.onclick=()=>{if(S.click)lock(i)}});
+  $('opts').innerHTML=q.opts.map(function(o,i){return '<button class="opt" data-i="'+i+'" '+(S.click?'':'tabindex="-1"')+'><span class="L" style="background:'+COL[i]+(i===2?';color:#0F1B3D':'')+'">'+LET[i]+'</span><span><span class="t"></span><small>✋ '+HINT[i]+'</small></span></button>'}).join('');
+  Array.from($('opts').children).forEach(function(b,i){b.querySelector('.t').textContent=q.opts[i];b.onclick=function(){if(S.click)lock(i)}});
   $('fb').className='fb';$('fbHead').textContent='Siap?';$('fbBody').textContent='Kepalkan tangan sebentar (netral), lalu tahan gestur A–D.';
   $('btnNext').classList.add('hide');setHold(0,'Kepalkan tangan untuk netral');
 }
@@ -511,11 +685,11 @@ function lock(i){
   const q=S.qs[S.i],t=(performance.now()-S.start)/1000,ok=i===q.key;
   S.locked=true;
   if(ok)S.score+=S.pts;
-  S.log.push({no:S.i+1,topic:q.topic,text:q.text,ans:i<0?'-':LET[i],key:LET[q.key],ok,time:i<0?S.T:t});
+  S.log.push({no:S.i+1,topic:q.topic,text:q.text,ans:i<0?'-':LET[i],key:LET[q.key],ok:ok,time:i<0?S.T:t});
   $('score').textContent=S.score;
-  [...$('opts').children].forEach((b,j)=>{b.classList.remove('aim');if(j===q.key)b.classList.add('ok');else if(j===i)b.classList.add('bad')});
+  Array.from($('opts').children).forEach(function(b,j){b.classList.remove('aim');if(j===q.key)b.classList.add('ok');else if(j===i)b.classList.add('bad')});
   $('fb').className='fb '+(ok?'ok':'bad');
-  $('fbHead').textContent=i<0?`Waktu habis. Jawaban: ${LET[q.key]}`:ok?`Benar! (+${S.pts} poin)`:`Belum tepat. Jawaban: ${LET[q.key]}`;
+  $('fbHead').textContent=i<0?'Waktu habis. Jawaban: '+LET[q.key]:ok?'Benar! (+'+S.pts+' poin)':'Belum tepat. Jawaban: '+LET[q.key];
   $('fbBody').textContent=q.exp||'';
   $('btnNext').classList.remove('hide');
   setHold(0,'👍 Acungkan jempol untuk lanjut');
@@ -527,59 +701,77 @@ function next(){
   S.i++; if(S.i>=S.qs.length)finish(); else loadQ();
 }
 $('btnNext').onclick=next;
-$('btnQuit').onclick=()=>{if(S){clearTimeout(S.autoT);finish()}};
-document.addEventListener('keydown',e=>{
+$('btnQuit').onclick=function(){if(S&&S.mode!=='student'){clearTimeout(S.autoT);finish()}};
+window.addEventListener('beforeunload',function(e){if(S&&S.mode==='student'&&!$('vQuiz').classList.contains('hide')){e.preventDefault();e.returnValue=''}});
+document.addEventListener('keydown',function(e){
+  if(e.key==='Escape')$('qrOverlay').classList.add('hide');
   if($('vQuiz').classList.contains('hide')||!S)return;
-  if(['INPUT','TEXTAREA'].includes(e.target.tagName))return;
+  if(['INPUT','TEXTAREA'].indexOf(e.target.tagName)>=0)return;
   const n='1234'.indexOf(e.key);
   if(n>=0&&n<S.qs[S.i].opts.length)lock(n);
   if(e.key==='Enter'||e.key===' '){e.preventDefault();next()}
 });
 
 /* timer */
-setInterval(()=>{
+setInterval(function(){
   if(!S||$('vQuiz').classList.contains('hide'))return;
   if(!S.locked){S.left=Math.max(0,S.T-(performance.now()-S.start)/1000);if(S.left<=0)lock(-1)}
-  $('tFill').style.width=(S.left/S.T*100)+'%';$('tFill').style.background=S.left<6?'var(--bad)':'var(--warn)';
+  $('tFill').style.width=(S.left/S.T*100)+'%';$('tFill').style.background=S.left<6?'#FF6B7F':'var(--gold)';
   $('tTxt').textContent=Math.ceil(S.left)+'s';
 },200);
 
 function setHold(p,txt){$('holdFill').style.width=Math.round(p*100)+'%';$('holdPct').textContent=Math.round(p*100)+'%';if(txt)$('holdLab').textContent=txt}
 
 /* ---------- hasil ---------- */
-let lastCSV='';
+let lastCSV='',lastText='';
+function waNumber(s){let d=String(s||'').replace(/\D/g,'');if(d[0]==='0')d='62'+d.slice(1);else if(d[0]==='8')d='62'+d;return d.length>=9?d:''}
 function finish(){
   stopCam();
-  const L=S.log,n=S.qs.length,right=L.filter(x=>x.ok).length,blank=L.filter(x=>x.ans==='-').length+(n-L.length),wrong=n-right-blank;
-  const answered=L.filter(x=>x.ans!=='-'),avg=answered.length?answered.reduce((a,x)=>a+x.time,0)/answered.length:0;
+  const L=S.log,n=S.qs.length,right=L.filter(function(x){return x.ok}).length,blank=L.filter(function(x){return x.ans==='-'}).length+(n-L.length),wrong=n-right-blank;
+  const answered=L.filter(function(x){return x.ans!=='-'}),avg=answered.length?answered.reduce(function(a,x){return a+x.time},0)/answered.length:0;
   const pct=Math.round(right/n*100);
-  $('rTitle').textContent=`${S.name}: ${pct>=80?'Luar biasa!':pct>=60?'Bagus, tingkatkan lagi!':'Ayo pelajari lagi!'}`;
-  $('rScore').textContent=S.score;$('rPct').textContent=pct+'%';$('rRight').textContent=`${right} / ${wrong} / ${blank}`;$('rTime').textContent=avg.toFixed(1)+'s';
-  const tp={};S.qs.forEach((q,i)=>{tp[q.topic]=tp[q.topic]||{n:0,r:0};tp[q.topic].n++;if(L[i]&&L[i].ok)tp[q.topic].r++});
-  $('rTopics').innerHTML=Object.entries(tp).map(([k,v])=>{const p=Math.round(v.r/v.n*100);
-    return `<div class="tp"><div class="lab"><span>${esc(k)}</span><span>${v.r}/${v.n} · ${p}%</span></div><div class="hbar"><i style="width:${p}%;background:${p>=75?'var(--ok)':p>=50?'var(--warn)':'var(--bad)'}"></i></div></div>`}).join('');
-  $('rItems').innerHTML=S.qs.map((q,i)=>{const r=L[i]||{ans:'-',ok:false,time:0};
-    return `<tr><td>${i+1}</td><td>${esc(q.text)}</td><td style="color:${r.ok?'var(--ok)':'var(--bad)'};font-weight:700">${r.ans}</td><td>${LET[q.key]}</td><td>${r.ans==='-'?'–':r.time.toFixed(1)+'s'}</td></tr>`}).join('');
-  const d=new Date(),tgl=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')} ${d.toTimeString().slice(0,5)}`;
-  const q2=s=>'"'+String(s).replace(/"/g,'""')+'"';
-  lastCSV=['Nama,Tanggal,No,Topik,Soal,Jawaban,Kunci,Benar,Waktu (detik)',...S.qs.map((q,i)=>{const r=L[i]||{ans:'-',ok:false,time:0};
-    return [q2(S.name),tgl,i+1,q2(q.topic),q2(q.text),r.ans,LET[q.key],r.ok?1:0,r.ans==='-'?'':r.time.toFixed(2)].join(',')})].join('\n');
-  const b=LS.get('gq_board',[]);b.push({nama:S.name,skor:S.score,benar:right,total:n,rata:avg,tgl});LS.set('gq_board',b);drawBoard();
-  $('resMsg').textContent='';show('vResult');beep('ok');
+  $('rTitle').textContent=S.name+': '+(pct>=80?'Luar biasa!':pct>=60?'Bagus, tingkatkan lagi!':'Ayo pelajari lagi!');
+  $('rScore').textContent=S.score;$('rPct').textContent=pct+'%';$('rRight').textContent=right+' / '+wrong+' / '+blank;$('rTime').textContent=avg.toFixed(1)+'s';
+  const tp={};S.qs.forEach(function(q,i){tp[q.topic]=tp[q.topic]||{n:0,r:0};tp[q.topic].n++;if(L[i]&&L[i].ok)tp[q.topic].r++});
+  $('rTopics').innerHTML=Object.keys(tp).map(function(k){const v=tp[k],p=Math.round(v.r/v.n*100);
+    return '<div class="tp"><div class="lab"><span>'+esc(k)+'</span><span>'+v.r+'/'+v.n+' · '+p+'%</span></div><div class="hbar"><i style="width:'+p+'%;background:'+(p>=75?'var(--ok)':p>=50?'var(--warn)':'var(--bad)')+'"></i></div></div>'}).join('');
+  $('rItems').innerHTML=S.qs.map(function(q,i){const r=L[i]||{ans:'-',ok:false,time:0};
+    return '<tr><td>'+(i+1)+'</td><td>'+esc(q.text)+'</td><td style="color:'+(r.ok?'var(--ok)':'var(--bad)')+';font-weight:700">'+r.ans+'</td><td>'+LET[q.key]+'</td><td>'+(r.ans==='-'?'–':r.time.toFixed(1)+'s')+'</td></tr>'}).join('');
+  const d=new Date(),p2=function(x){return String(x).padStart(2,'0')},tgl=d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate())+' '+d.toTimeString().slice(0,5);
+  const q2=function(s){return '"'+String(s).replace(/"/g,'""')+'"'};
+  lastCSV=['Nama,Tanggal,No,No bank soal,Topik,Soal,Jawaban,Kunci,Benar,Waktu (detik)'].concat(S.qs.map(function(q,i){const r=L[i]||{ans:'-',ok:false,time:0};
+    return [q2(S.name),tgl,i+1,q.no,q2(q.topic),q2(q.text),r.ans,LET[q.key],r.ok?1:0,r.ans==='-'?'':r.time.toFixed(2)].join(',')})).join('\n');
+  const miss=S.qs.map(function(q,i){return (L[i]&&L[i].ok)?0:q.no}).filter(Boolean).sort(function(a,b){return a-b});
+  lastText=['*Hasil '+S.title+'*','Nama: '+S.name,'Skor: '+S.score+' ('+right+'/'+n+' benar, '+pct+'%)','Salah: '+wrong+' · Kosong: '+blank,'Rata-rata waktu: '+avg.toFixed(1)+' detik',
+    'Per topik: '+Object.keys(tp).map(function(k){return k+' '+tp[k].r+'/'+tp[k].n}).join('; '),
+    'Soal salah/kosong (nomor bank soal): '+(miss.length?miss.join(', '):'-'),'Waktu: '+tgl].join('\n');
+  const stu=S.mode==='student',wa=stu?waNumber(S.wa):'';
+  $('btnWA').classList.toggle('hide',!wa);$('btnCSV').classList.toggle('hide',stu);
+  $('btnAgain').textContent=stu?'Kembali ke dashboard siswa':'Peserta berikutnya';
+  if(!stu){const b=LS.get('gq_board',[]);b.push({nama:S.name,skor:S.score,benar:right,total:n,rata:avg,tgl:tgl});LS.set('gq_board',b);drawBoard()}
+  $('resMsg').textContent=stu?(wa?'Klik "Kirim hasil ke guru" agar nilaimu tercatat.':'Tunjukkan atau salin hasil ini untuk gurumu.'):'';
+  show('vResult');beep('ok');
 }
-$('btnAgain').onclick=()=>{S=null;$('pName').value='';show('vSetup');$('pName').focus()};
-$('btnCSV').onclick=()=>{
-  try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['﻿'+lastCSV],{type:'text/csv'}));
-    a.download=`hasil-kuis-${(S&&S.name||'peserta').replace(/[^\w-]+/g,'_')}.csv`;document.body.appendChild(a);a.click();a.remove();
+$('btnWA').onclick=function(){const wa=waNumber(S&&S.wa);if(wa)window.open('https://wa.me/'+wa+'?text='+encodeURIComponent(lastText),'_blank')};
+$('btnAgain').onclick=function(){
+  if(S&&S.mode==='student'){S=null;renderStudent();return}
+  S=null;$('pName').value='';show('vTeacher');$('pName').focus();
+};
+$('btnCSV').onclick=function(){
+  try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\uFEFF'+lastCSV],{type:'text/csv'}));
+    a.download='hasil-kuis-'+((S&&S.name)||'peserta').replace(/[^\w-]+/g,'_')+'.csv';document.body.appendChild(a);a.click();a.remove();
     $('resMsg').textContent='File CSV diunduh.'}catch(e){$('resMsg').textContent='Unduhan diblokir; gunakan Salin hasil.'}
 };
-$('btnCopy').onclick=async()=>{try{await navigator.clipboard.writeText(lastCSV);$('resMsg').textContent='Hasil tersalin, tempel ke Excel/Google Sheets.'}catch(e){$('resMsg').textContent='Gagal menyalin.'}};
+$('btnCopy').onclick=async function(){
+  const txt=S&&S.mode==='student'?lastText:lastCSV;
+  try{await navigator.clipboard.writeText(txt);$('resMsg').textContent=S&&S.mode==='student'?'Hasil tersalin.':'Hasil tersalin, tempel ke Excel/Google Sheets.'}catch(e){$('resMsg').textContent='Gagal menyalin.'}
+};
 
 /* ---------- kamera + deteksi tangan ---------- */
 const video=$('video'),canvas=$('canvas'),ctx=canvas.getContext('2d');
 let stream=null,hands=null,running=false,lastT=0,noHandSince=0;
 const CONN=[[0,1],[1,2],[2,3],[3,4],[0,5],[5,6],[6,7],[7,8],[5,9],[9,10],[10,11],[11,12],[9,13],[13,14],[14,15],[15,16],[13,17],[17,18],[18,19],[19,20],[0,17]];
-const dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
+const dist=function(a,b){return Math.hypot(a.x-b.x,a.y-b.y)};
 
 async function startCam(){
   $('camTag').textContent='Menyalakan kamera…';
@@ -593,7 +785,7 @@ async function startCam(){
   }
   if(typeof Hands==='undefined'){$('camTag').textContent='Model gagal dimuat (cek internet)';return}
   if(!hands){
-    hands=new Hands({locateFile:f=>`https://cdn.jsdelivr.net/npm/@mediapipe/hands@0.4.1675469240/${f}`});
+    hands=new Hands({locateFile:function(f){return 'https://cdn.jsdelivr.net/npm/@mediapipe/hands@0.4.1675469240/'+f}});
     hands.setOptions({maxNumHands:1,modelComplexity:1,minDetectionConfidence:.6,minTrackingConfidence:.5});
     hands.onResults(onResults);
     $('camTag').textContent='Memuat model deteksi tangan…';
@@ -602,19 +794,19 @@ async function startCam(){
   $('camTag').textContent='Kamera deteksi gestur aktif';
   running=true;loop();
 }
-function stopCam(){running=false;if(stream){stream.getTracks().forEach(t=>t.stop());stream=null}}
+function stopCam(){running=false;if(stream){stream.getTracks().forEach(function(t){t.stop()});stream=null}}
 async function loop(){
   if(!running)return;
   if(video.readyState>=2){try{await hands.send({image:video})}catch(e){}}
   requestAnimationFrame(loop);
 }
 function readHand(lm){
-  const ext=[[8,6],[12,10],[16,14],[20,18]].map(([t,p])=>dist(lm[t],lm[0])>dist(lm[p],lm[0])*1.12);
+  const ext=[[8,6],[12,10],[16,14],[20,18]].map(function(tp){return dist(lm[tp[0]],lm[0])>dist(lm[tp[1]],lm[0])*1.12});
   const palm=dist(lm[0],lm[9]);
   const thumb=dist(lm[4],lm[5])>palm*.55&&dist(lm[4],lm[17])>dist(lm[3],lm[17]);
   const n=ext.filter(Boolean).length;
-  const valid=ext.every((v,i)=>v===(i<n)); // harus berurutan dari telunjuk
-  return {n,valid,thumb};
+  const valid=ext.every(function(v,i){return v===(i<n)}); // harus berurutan dari telunjuk
+  return {n:n,valid:valid,thumb:thumb};
 }
 function onResults(r){
   if(!running||!S)return;
@@ -626,8 +818,8 @@ function onResults(r){
   let g=null;
   if(lm){
     ctx.lineWidth=4;ctx.strokeStyle='#5ad1ff';
-    CONN.forEach(([a,b])=>{ctx.beginPath();ctx.moveTo(lm[a].x*w,lm[a].y*h);ctx.lineTo(lm[b].x*w,lm[b].y*h);ctx.stroke()});
-    lm.forEach((p,i)=>{ctx.fillStyle=[4,8,12,16,20].includes(i)?'#ffd23d':'#22c58b';ctx.beginPath();ctx.arc(p.x*w,p.y*h,6,0,7);ctx.fill()});
+    CONN.forEach(function(ab){ctx.beginPath();ctx.moveTo(lm[ab[0]].x*w,lm[ab[0]].y*h);ctx.lineTo(lm[ab[1]].x*w,lm[ab[1]].y*h);ctx.stroke()});
+    lm.forEach(function(p,i){ctx.fillStyle=[4,8,12,16,20].indexOf(i)>=0?'#ffd23d':'#22c58b';ctx.beginPath();ctx.arc(p.x*w,p.y*h,6,0,7);ctx.fill()});
     g=readHand(lm);noHandSince=0;
   } else if(!noHandSince) noHandSince=now;
   step(g,dt,now);
@@ -651,14 +843,33 @@ function step(g,dt,now){
   let c=-1;
   if(g&&g.valid&&g.n>=1&&g.n<=nOpt)c=g.n-1;
   big.textContent=c>=0?LET[c]:(g&&!g.valid?'?':'');
-  [...$('opts').children].forEach((b,j)=>b.classList.toggle('aim',j===c));
+  Array.from($('opts').children).forEach(function(b,j){b.classList.toggle('aim',j===c)});
   if(c!==S.cand){S.cand=c;S.holdT=0}
   if(c<0){setHold(0,g&&!g.valid?'Gestur belum dikenali, rapatkan jari yang ditekuk':'Tahan gestur A–D');return}
   S.holdT+=dt;
-  setHold(S.holdT/S.hold,`Menahan pilihan ${LET[c]}…`);
+  setHold(S.holdT/S.hold,'Menahan pilihan '+LET[c]+'…');
   if(S.holdT>=S.hold){S.needNeutral=true;lock(c)}
 }
-checkBank();
+
+/* ---------- mulai: guru atau siswa? ---------- */
+async function init(){
+  const h=location.hash;
+  if(h.indexOf('#q=')===0){
+    MODE='student';
+    try{
+      STU=fromPayload(await unpack(h.slice(3)));
+      STU.n=parse(STU.bank).qs.length;
+      if(!STU.n)throw new Error('kosong');
+      renderStudent();
+    }catch(e){
+      setHeader(DEF_TITLE,'Dashboard Siswa');$('sBody').classList.add('hide');$('sErr').classList.remove('hide');show('vStudent');
+    }
+  } else {
+    setHeader(DEF_TITLE,'Dashboard Guru');show('vTeacher');checkBank();
+  }
+}
+window.addEventListener('hashchange',function(){location.reload()});
+init();
 }
 </script>
 </body>
